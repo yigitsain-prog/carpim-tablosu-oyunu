@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌟 Neşeli Çarpım Tablosu Oyunu</title>
+  <title>🌟 Neşeli 4 İşlem Matematik Oyunu</title>
   <style>
     :root {
       --bg-top: #cfefff;
@@ -12,12 +12,6 @@
       --card-bg: #ffffff;
       --text-main: #2b2d42;
       --text-soft: #5c6378;
-      --primary: #ff6b6b;
-      --primary-dark: #d94848;
-      --secondary: #4ecdc4;
-      --secondary-dark: #2ea89f;
-      --accent: #ffd166;
-      --accent-dark: #e0a82e;
       --purple: #9b72ff;
       --purple-dark: #7446e0;
       --green: #38d39f;
@@ -117,7 +111,7 @@
       border: 4px solid #ffd166;
       border-radius: 999px;
       padding: 12px 28px;
-      font-size: clamp(1.3rem, 3.8vw, 2rem);
+      font-size: clamp(1.25rem, 3.8vw, 2rem);
       font-weight: 900;
       color: #ff6b6b;
       box-shadow: 0 14px 30px rgba(255, 107, 107, 0.28);
@@ -135,7 +129,7 @@
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
     }
 
     /* Top utility bar */
@@ -156,7 +150,7 @@
       padding: 8px 16px;
       border-radius: 999px;
       font-weight: 900;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--purple-dark);
       box-shadow: 0 6px 16px rgba(43, 45, 66, 0.08);
       border: 2px solid rgba(155, 114, 255, 0.2);
@@ -166,6 +160,7 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .icon-btn {
@@ -174,8 +169,8 @@
       color: var(--text-main);
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.95rem;
-      padding: 9px 14px;
+      font-size: 0.92rem;
+      padding: 9px 13px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -195,7 +190,7 @@
     .card {
       background: var(--card-bg);
       border-radius: 32px;
-      padding: clamp(20px, 4vw, 34px);
+      padding: clamp(18px, 4vw, 32px);
       box-shadow: var(--shadow-soft), 0 8px 0 rgba(78, 168, 255, 0.18);
       border: 4px solid #ffffff;
       position: relative;
@@ -209,8 +204,8 @@
     /* Start Screen */
     .hero-title {
       text-align: center;
-      margin: 0 0 8px;
-      font-size: clamp(1.7rem, 4.8vw, 2.5rem);
+      margin: 0 0 6px;
+      font-size: clamp(1.65rem, 4.6vw, 2.45rem);
       font-weight: 900;
       color: #ff5e7e;
       line-height: 1.2;
@@ -218,17 +213,17 @@
 
     .hero-sub {
       text-align: center;
-      margin: 0 0 22px;
-      font-size: 1.08rem;
+      margin: 0 0 18px;
+      font-size: 1.03rem;
       color: var(--text-soft);
       font-weight: 700;
     }
 
     .section-label {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 900;
       color: var(--text-main);
-      margin: 18px 0 10px;
+      margin: 16px 0 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -236,19 +231,133 @@
       gap: 8px;
     }
 
+    /* 4 Main Operation Cards */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .op-card {
+      border: none;
+      border-radius: 26px;
+      padding: 20px 14px;
+      font-family: inherit;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      position: relative;
+      text-align: center;
+    }
+
+    .op-card:hover {
+      transform: translateY(-4px);
+      filter: brightness(1.04);
+    }
+
+    .op-card:active {
+      transform: translateY(5px);
+    }
+
+    .op-card .op-symbol {
+      font-size: 2.55rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.14));
+    }
+
+    .op-card .op-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .op-card .op-desc {
+      font-size: 0.85rem;
+      font-weight: 800;
+      opacity: 0.93;
+    }
+
+    .op-card.op-add {
+      background: linear-gradient(180deg, #4ce0ae 0%, #24c48e 100%);
+      box-shadow: 0 8px 0 #159469, 0 14px 24px rgba(36, 196, 142, 0.28);
+    }
+    .op-card.op-add:active { box-shadow: 0 2px 0 #159469; }
+
+    .op-card.op-sub {
+      background: linear-gradient(180deg, #ffab52 0%, #ff822e 100%);
+      box-shadow: 0 8px 0 #cc5e12, 0 14px 24px rgba(255, 130, 46, 0.28);
+    }
+    .op-card.op-sub:active { box-shadow: 0 2px 0 #cc5e12; }
+
+    .op-card.op-mul {
+      background: linear-gradient(180deg, #62b6ff 0%, #3a8ef6 100%);
+      box-shadow: 0 8px 0 #1c66c4, 0 14px 24px rgba(58, 142, 246, 0.28);
+    }
+    .op-card.op-mul:active { box-shadow: 0 2px 0 #1c66c4; }
+
+    .op-card.op-div {
+      background: linear-gradient(180deg, #b588ff 0%, #8a56f5 100%);
+      box-shadow: 0 8px 0 #6232c9, 0 14px 24px rgba(138, 86, 245, 0.28);
+    }
+    .op-card.op-div:active { box-shadow: 0 2px 0 #6232c9; }
+
+    .op-mix-btn {
+      width: 100%;
+      border: none;
+      border-radius: 22px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff6b8b 0%, #ff9f43 35%, #38d39f 70%, #4ea8ff 100%);
+      box-shadow: 0 6px 0 #c74a6b, 0 12px 22px rgba(255, 107, 139, 0.25);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .op-mix-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .op-mix-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #c74a6b;
+    }
+
+    /* Compact Settings Box on Start Screen */
+    .settings-panel {
+      background: #f8fbff;
+      border: 2px solid #e4effc;
+      border-radius: 24px;
+      padding: 14px 16px;
+    }
+
     /* Buddy Picker */
     .buddy-row {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
 
     .buddy-btn {
-      background: #f5f9ff;
+      background: #ffffff;
       border: 3px solid #dcebff;
-      border-radius: 20px;
-      padding: 10px 4px;
-      font-size: 2rem;
+      border-radius: 18px;
+      padding: 8px 4px;
+      font-size: 1.85rem;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -258,27 +367,65 @@
     }
 
     .buddy-btn span.bname {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       color: var(--text-soft);
     }
 
     .buddy-btn:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
 
     .buddy-btn.selected {
       background: #fff4cc;
       border-color: #ffb703;
-      box-shadow: 0 5px 0 #f4a261;
+      box-shadow: 0 4px 0 #f4a261;
       transform: translateY(-2px) scale(1.04);
     }
 
-    /* Table Selector */
+    /* Difficulty & Mode rows */
+    .pill-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      border: 3px solid #e3e8f6;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 10px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn.active {
+      background: #f2ebff;
+      border-color: var(--purple);
+      color: var(--purple-dark);
+      box-shadow: 0 4px 0 #c5b0ff;
+    }
+
+    /* Table Selector (inside Modal for Multiplication/Division) */
     .preset-row {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
     .preset-chip {
@@ -287,16 +434,15 @@
       color: #3a5ba0;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.82rem;
-      padding: 6px 12px;
+      font-size: 0.85rem;
+      padding: 7px 13px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.12s ease;
+      transition: background 0.15s ease;
     }
 
     .preset-chip:hover {
       background: #dce9ff;
-      transform: translateY(-1px);
     }
 
     .table-grid {
@@ -310,10 +456,10 @@
       background: #f7fbff;
       color: var(--text-soft);
       font-family: inherit;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       padding: 12px 6px;
-      border-radius: 18px;
+      border-radius: 16px;
       cursor: pointer;
       transition: all 0.14s ease;
       box-shadow: 0 4px 0 #d9e8ff;
@@ -326,86 +472,68 @@
       box-shadow: 0 4px 0 #1b996f;
     }
 
-    .table-chip:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #1b996f;
-    }
-
-    /* Mode Selector */
-    .mode-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .mode-btn {
-      border: 3px solid #e5e7f5;
-      background: #f9faff;
-      border-radius: 18px;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--text-soft);
-      cursor: pointer;
+    /* Game Screen Header & Stats */
+    .game-op-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       gap: 8px;
-      transition: all 0.15s ease;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
-    .mode-btn.active {
-      background: #f2ebff;
-      border-color: var(--purple);
-      color: var(--purple-dark);
-      box-shadow: 0 4px 0 #c5b0ff;
-    }
-
-    /* Big Start Button */
-    .start-cta {
-      margin-top: 24px;
-      width: 100%;
-      border: none;
-      background: linear-gradient(180deg, #ff7e7e 0%, #ff5773 100%);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 1.45rem;
-      font-weight: 900;
-      padding: 18px 24px;
-      border-radius: 24px;
-      cursor: pointer;
-      box-shadow: 0 7px 0 #d63956, 0 14px 25px rgba(255, 87, 115, 0.35);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-      display: flex;
+    .active-op-badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
     }
 
-    .start-cta:hover {
-      filter: brightness(1.04);
-      transform: translateY(-2px);
+    .active-op-badge.bg-add { background: linear-gradient(135deg, #38d39f, #1fa87a); }
+    .active-op-badge.bg-sub { background: linear-gradient(135deg, #ff9f43, #e6731f); }
+    .active-op-badge.bg-mul { background: linear-gradient(135deg, #4ea8ff, #257ed6); }
+    .active-op-badge.bg-div { background: linear-gradient(135deg, #9b72ff, #7446e0); }
+    .active-op-badge.bg-mix { background: linear-gradient(90deg, #ff6b8b, #ff9f43, #38d39f); }
+
+    .game-quick-tools {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .start-cta:active {
-      transform: translateY(5px);
-      box-shadow: 0 2px 0 #d63956;
+    .mini-pill-btn {
+      border: 2px solid #dfe9f7;
+      background: #f6fbff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
-    /* Game Screen Stats */
+    .mini-pill-btn:hover {
+      background: #eaf4ff;
+    }
+
     .stats-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .stat-pill {
       background: #f6fbff;
       border: 2px solid #e1effd;
       border-radius: 18px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       text-align: center;
     }
 
@@ -440,11 +568,11 @@
       justify-content: center;
       gap: 14px;
       margin-bottom: 14px;
-      min-height: 76px;
+      min-height: 74px;
     }
 
     .mascot-avatar {
-      font-size: 3.8rem;
+      font-size: 3.7rem;
       line-height: 1;
       display: inline-block;
       transition: transform 0.25s ease;
@@ -479,11 +607,11 @@
       border: 3px solid #dfd3ff;
       border-radius: 22px;
       padding: 11px 18px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: #4b328a;
       position: relative;
-      max-width: 440px;
+      max-width: 450px;
       line-height: 1.35;
     }
 
@@ -557,7 +685,7 @@
     }
 
     .equation {
-      font-size: clamp(2.8rem, 10vw, 4.4rem);
+      font-size: clamp(2.6rem, 9.5vw, 4.3rem);
       font-weight: 900;
       letter-spacing: 2px;
       color: var(--text-main);
@@ -575,6 +703,10 @@
     .eq-op {
       color: #ff6b6b;
     }
+    .eq-op.sym-add { color: #1fa87a; }
+    .eq-op.sym-sub { color: #ff7b29; }
+    .eq-op.sym-mul { color: #ff5e7e; }
+    .eq-op.sym-div { color: #8a56f5; }
 
     .eq-qmark {
       display: inline-flex;
@@ -614,7 +746,7 @@
       font-size: 0.96rem;
       font-weight: 800;
       color: #9c5200;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       display: inline-block;
       padding: 7px 14px;
       border-radius: 14px;
@@ -846,7 +978,7 @@
       100% { transform: scale(1) rotate(0deg); }
     }
 
-    /* Reference Table Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -870,16 +1002,21 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     }
 
+    .modal-card.narrow {
+      max-width: 500px;
+    }
+
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
+      gap: 8px;
     }
 
     .modal-head h2 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       color: var(--purple-dark);
     }
 
@@ -909,6 +1046,21 @@
       padding-bottom: 4px;
     }
 
+    .apply-btn {
+      margin-top: 16px;
+      width: 100%;
+      border: none;
+      background: linear-gradient(180deg, #4be3ae, #24c48e);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 900;
+      padding: 14px;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #149166;
+    }
+
     /* Responsive adjustments */
     @media (max-width: 560px) {
       .buddy-row {
@@ -924,7 +1076,7 @@
       .speech-bubble {
         text-align: center;
       }
-      .mode-row {
+      .mode-row, .pill-row-3 {
         grid-template-columns: 1fr;
       }
     }
@@ -951,56 +1103,92 @@
   <div class="app-shell">
     <!-- Top Bar -->
     <header class="top-bar">
-      <div class="brand-pill">🌟 Çarpım Tablosu Macerası</div>
+      <div class="brand-pill">🌟 Neşeli Matematik Macerası</div>
       <div class="top-actions">
         <button id="tableHelpBtn" class="icon-btn" type="button" title="Çarpım Tablosuna Bak">📖 Tablo</button>
         <button id="soundToggleBtn" class="icon-btn" type="button" title="Sesi Aç / Kapat">🔊 Ses Açık</button>
-        <button id="homeBtn" class="icon-btn hidden" type="button" title="Ana Menüye Dön">🏠 Menü</button>
+        <button id="homeBtn" class="icon-btn hidden" type="button" title="Ana Menüye Dön">🏠 İşlem Seç</button>
       </div>
     </header>
 
     <!-- START SCREEN -->
     <main id="startScreen" class="card">
-      <h1 class="hero-title">🥳 Çarpım Tablosu Oyunu! 🚀</h1>
-      <p class="hero-sub">Doğru bil, ekranı kutlamalarla doldur! Yanlış yaparsan üzülme, birazdan tekrar şansın olacak 💪</p>
+      <h1 class="hero-title">🥳 Hangi İşlemi Çalışalım? 🚀</h1>
+      <p class="hero-sub">İstediğin işleme tıkla ve hemen başla! Yanlış yaptığın sorular 2–3 soru sonra tekrar gelir 💪</p>
 
-      <div class="section-label">
-        <span>🐾 Oyun Arkadaşını Seç</span>
-      </div>
-      <div class="buddy-row" id="buddyRow">
-        <button type="button" class="buddy-btn selected" data-emoji="🦄" data-name="Tek Boynuz">🦄<span class="bname">Tek Boynuz</span></button>
-        <button type="button" class="buddy-btn" data-emoji="🦖" data-name="Dino">🦖<span class="bname">Dino</span></button>
-        <button type="button" class="buddy-btn" data-emoji="🐼" data-name="Panda">🐼<span class="bname">Panda</span></button>
-        <button type="button" class="buddy-btn" data-emoji="🦊" data-name="Tilki">🦊<span class="bname">Tilki</span></button>
-        <button type="button" class="buddy-btn" data-emoji="🐱" data-name="Kedi">🐱<span class="bname">Kedi</span></button>
-        <button type="button" class="buddy-btn" data-emoji="🤖" data-name="Robot">🤖<span class="bname">Robot</span></button>
+      <!-- 4 Main Operations -->
+      <div class="ops-grid">
+        <button type="button" class="op-card op-add" data-op="add">
+          <span class="op-symbol">➕</span>
+          <span class="op-title">Toplama</span>
+          <span class="op-desc">Sayıları topla!</span>
+        </button>
+        <button type="button" class="op-card op-sub" data-op="sub">
+          <span class="op-symbol">➖</span>
+          <span class="op-title">Çıkarma</span>
+          <span class="op-desc">Farkı bul!</span>
+        </button>
+        <button type="button" class="op-card op-mul" data-op="mul">
+          <span class="op-symbol">✖️</span>
+          <span class="op-title">Çarpma</span>
+          <span class="op-desc">1–10 Çarpım Tablosu</span>
+        </button>
+        <button type="button" class="op-card op-div" data-op="div">
+          <span class="op-symbol">➗</span>
+          <span class="op-title">Bölme</span>
+          <span class="op-desc">Eşit paylaştır!</span>
+        </button>
       </div>
 
-      <div class="section-label">
-        <span>🔢 Hangi Sayılarla Oynayalım? (1–10)</span>
-        <div class="preset-row">
-          <button type="button" class="preset-chip" data-preset="all">🌟 Tümü (1–10)</button>
-          <button type="button" class="preset-chip" data-preset="easy">🐣 Kolay (1–5)</button>
-          <button type="button" class="preset-chip" data-preset="hard">🦁 Zor (6–10)</button>
+      <button type="button" class="op-mix-btn" data-op="mix">
+        <span>🎲</span>
+        <span>Karışık 4 İşlem Oyna!</span>
+        <span>✨</span>
+      </button>
+
+      <!-- Kid-friendly quick customization -->
+      <div class="settings-panel">
+        <div class="section-label" style="margin-top: 0;">
+          <span>🐾 Oyun Arkadaşını Seç</span>
+        </div>
+        <div class="buddy-row" id="buddyRow">
+          <button type="button" class="buddy-btn selected" data-emoji="🦄" data-name="Tek Boynuz">🦄<span class="bname">Tek Boynuz</span></button>
+          <button type="button" class="buddy-btn" data-emoji="🦖" data-name="Dino">🦖<span class="bname">Dino</span></button>
+          <button type="button" class="buddy-btn" data-emoji="🐼" data-name="Panda">🐼<span class="bname">Panda</span></button>
+          <button type="button" class="buddy-btn" data-emoji="🦊" data-name="Tilki">🦊<span class="bname">Tilki</span></button>
+          <button type="button" class="buddy-btn" data-emoji="🐱" data-name="Kedi">🐱<span class="bname">Kedi</span></button>
+          <button type="button" class="buddy-btn" data-emoji="🤖" data-name="Robot">🤖<span class="bname">Robot</span></button>
+        </div>
+
+        <div class="section-label">
+          <span>🎯 Zorluk Seviyesi</span>
+        </div>
+        <div class="pill-row-3" id="diffRow">
+          <button type="button" class="opt-btn" data-diff="easy">🐣 Kolay</button>
+          <button type="button" class="opt-btn active" data-diff="normal">🌟 Normal (7–8 Yaş)</button>
+          <button type="button" class="opt-btn" data-diff="hard">🦁 Zor</button>
+        </div>
+
+        <div class="section-label">
+          <span>🎮 Cevaplama Şekli</span>
+        </div>
+        <div class="mode-row" id="modeRow">
+          <button type="button" class="opt-btn active" data-mode="choice">🎨 4 Seçenekli (Kolay)</button>
+          <button type="button" class="opt-btn" data-mode="type">⌨️ Sayı Yazarak (Usta)</button>
         </div>
       </div>
-      <div class="table-grid" id="tableGrid"></div>
-
-      <div class="section-label">
-        <span>🎮 Nasıl Cevap Vermek İstersin?</span>
-      </div>
-      <div class="mode-row">
-        <button type="button" class="mode-btn active" data-mode="choice">🎨 4 Seçenekli (Kolay)</button>
-        <button type="button" class="mode-btn" data-mode="type">⌨️ Sayı Yazarak (Usta)</button>
-      </div>
-
-      <button type="button" id="startGameBtn" class="start-cta">
-        <span>🚀 Oyuna Başla!</span>
-      </button>
     </main>
 
     <!-- GAME SCREEN -->
     <section id="gameScreen" class="card hidden" aria-live="polite">
+      <div class="game-op-bar">
+        <div id="activeOpBadge" class="active-op-badge bg-mul">✖️ Çarpma Alıştırması</div>
+        <div class="game-quick-tools">
+          <button type="button" id="customTablesBtn" class="mini-pill-btn hidden">🔢 Sayı Seç (1–10)</button>
+          <button type="button" id="quickModeBtn" class="mini-pill-btn">🎨 4 Seçenek</button>
+        </div>
+      </div>
+
       <div class="stats-bar">
         <div class="stat-pill">
           <span class="stat-label">⭐ Doğru</span>
@@ -1025,7 +1213,7 @@
         <div id="retryBadge" class="retry-badge hidden">🔄 Tekrar Şansı! Bu sefer yaparsın 💪</div>
         <div class="equation">
           <span class="eq-num" id="numA">3</span>
-          <span class="eq-op">×</span>
+          <span class="eq-op" id="opSign">×</span>
           <span class="eq-num" id="numB">4</span>
           <span class="eq-op">=</span>
           <span class="eq-qmark" id="answerSlot">?</span>
@@ -1063,7 +1251,7 @@
       <div class="reward-tray">
         <div class="reward-header">
           <span id="nextStickerText">🎁 Yeni çıkartmaya 5 doğru kaldı!</span>
-          <span id="retryPoolPill" class="retry-pool-pill hidden">🔄 Tekrar sırası: 0</span>
+          <span id="retryPoolPill" class="retry-pool-pill hidden">🔄 Tekrar bekleyen: 0</span>
         </div>
         <div class="progress-track">
           <div id="stickerProgressFill" class="progress-fill"></div>
@@ -1086,15 +1274,43 @@
     </div>
   </div>
 
+  <!-- Custom Number Picker Modal (for Multiplication / Division) -->
+  <div id="tablesPickModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Sayı Seçimi">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <h2 id="tablesPickTitle">🔢 Hangi Sayılarla Çalışalım?</h2>
+        <button type="button" id="closeTablesPickBtn" class="icon-btn">✖ Kapat</button>
+      </div>
+      <div class="preset-row">
+        <button type="button" class="preset-chip" data-preset="all">🌟 Tümü (1–10)</button>
+        <button type="button" class="preset-chip" data-preset="easy">🐣 Kolay (1–5)</button>
+        <button type="button" class="preset-chip" data-preset="hard">🦁 Zor (6–10)</button>
+      </div>
+      <div class="table-grid" id="tableGrid"></div>
+      <button type="button" id="applyTablesBtn" class="apply-btn">✅ Bu Sayılarla Devam Et!</button>
+    </div>
+  </div>
+
   <script>
     (() => {
       // =====================
       // Game State & Config
       // =====================
+      const OP_META = {
+        add: { label: "➕ Toplama Alıştırması", symbol: "+", badgeCls: "bg-add", symCls: "sym-add", intro: "Haydi sayıları toplayalım! ➕🌟" },
+        sub: { label: "➖ Çıkarma Alıştırması", symbol: "−", badgeCls: "bg-sub", symCls: "sym-sub", intro: "Haydi aradaki farkı bulalım! ➖✨" },
+        mul: { label: "✖️ Çarpma Alıştırması", symbol: "×", badgeCls: "bg-mul", symCls: "sym-mul", intro: "1–10 çarpım tablosu zamanı! ✖️🚀" },
+        div: { label: "➗ Bölme Alıştırması", symbol: "÷", badgeCls: "bg-div", symCls: "sym-div", intro: "Haydi eşit şekilde paylaştıralım! ➗🎈" },
+        mix: { label: "🎲 Karışık 4 İşlem", symbol: "?", badgeCls: "bg-mix", symCls: "sym-mul", intro: "Toplama, çıkarma, çarpma, bölme bir arada! 🎲🥳" }
+      };
+
       const state = {
         buddyEmoji: "🦄",
         buddyName: "Tek Boynuz",
+        operation: "mul", // 'add' | 'sub' | 'mul' | 'div' | 'mix'
+        difficulty: "normal", // 'easy' | 'normal' | 'hard'
         selectedTables: new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
+        customTablesActive: false,
         mode: "choice", // 'choice' | 'type'
         soundOn: true,
         inGame: false,
@@ -1104,9 +1320,9 @@
         streak: 0,
         stickers: [],
         typedValue: "",
-        currentQ: null, // { a, b, answer, isRetry }
+        currentQ: null, // { op, a, b, answer, key, isRetry }
         lastKey: null,
-        // Spaced repetition queue: { a, b, key, dueAt, wrongCount }
+        // Spaced repetition queue: { op, a, b, answer, key, dueAt, wrongCount }
         retryQueue: [],
         pendingTimer: null
       };
@@ -1156,9 +1372,19 @@
       const closeModalBtn = document.getElementById("closeModalBtn");
       const refGrid = document.getElementById("refGrid");
 
-      const buddyRow = document.getElementById("buddyRow");
+      const tablesPickModal = document.getElementById("tablesPickModal");
+      const tablesPickTitle = document.getElementById("tablesPickTitle");
+      const closeTablesPickBtn = document.getElementById("closeTablesPickBtn");
+      const applyTablesBtn = document.getElementById("applyTablesBtn");
       const tableGrid = document.getElementById("tableGrid");
-      const startGameBtn = document.getElementById("startGameBtn");
+
+      const buddyRow = document.getElementById("buddyRow");
+      const diffRow = document.getElementById("diffRow");
+      const modeRow = document.getElementById("modeRow");
+
+      const activeOpBadge = document.getElementById("activeOpBadge");
+      const customTablesBtn = document.getElementById("customTablesBtn");
+      const quickModeBtn = document.getElementById("quickModeBtn");
 
       const scoreVal = document.getElementById("scoreVal");
       const streakVal = document.getElementById("streakVal");
@@ -1170,6 +1396,7 @@
       const questionBox = document.getElementById("questionBox");
       const retryBadge = document.getElementById("retryBadge");
       const numAEl = document.getElementById("numA");
+      const opSignEl = document.getElementById("opSign");
       const numBEl = document.getElementById("numB");
       const answerSlot = document.getElementById("answerSlot");
       const visualHint = document.getElementById("visualHint");
@@ -1226,12 +1453,10 @@
 
       function playCorrectSfx(bigFanfare = false) {
         if (bigFanfare) {
-          // Joyful major fanfare
           [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
             playTone(f, i * 0.075, 0.28, "triangle", 0.16);
           });
         } else {
-          // Bright marimba triad
           [523.25, 659.25, 783.99].forEach((f, i) => {
             playTone(f, i * 0.07, 0.22, "triangle", 0.14);
           });
@@ -1239,7 +1464,6 @@
       }
 
       function playWrongSfx() {
-        // Gentle, friendly "boop-boop" (never harsh)
         playTone(330, 0, 0.18, "sine", 0.11);
         playTone(261.6, 0.14, 0.24, "sine", 0.11);
       }
@@ -1269,11 +1493,9 @@
         const colors = ["#ff6b6b", "#ffd166", "#38d39f", "#4ea8ff", "#9b72ff", "#ff78b8", "#ff9f43"];
         const emojis = ["🎉", "⭐", "🌟", "🎈", "🦄", "🚀", "🌈", "🥳", "💫", "🏆", "🍭", "✨"];
 
-        // Pick a fun mix of celebration styles so every correct answer feels fresh!
         const style = Math.floor(Math.random() * 4);
         const countMult = intensity === "big" ? 1.7 : 1;
 
-        // 1. Always add bright confetti burst
         const confettiCount = Math.round(48 * countMult);
         const originX = style === 1 ? w * 0.2 : style === 2 ? w * 0.8 : w * 0.5;
         const originY = style === 3 ? h * 0.85 : h * 0.42;
@@ -1297,7 +1519,6 @@
           });
         }
 
-        // 2. Emoji fountain or rising balloons
         const emojiCount = Math.round(14 * countMult);
         const isBalloons = style === 3 || Math.random() < 0.35;
         for (let i = 0; i < emojiCount; i++) {
@@ -1340,7 +1561,6 @@
           }
         }
 
-        // 3. Big celebration adds twin side fireworks!
         if (intensity === "big") {
           [w * 0.22, w * 0.78].forEach((fx) => {
             const fy = h * 0.3;
@@ -1441,6 +1661,21 @@
       // =====================
       // Setup UI Controls
       // =====================
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function syncTablesFromDifficulty() {
+        state.selectedTables.clear();
+        if (state.difficulty === "easy") {
+          for (let i = 1; i <= 5; i++) state.selectedTables.add(i);
+        } else if (state.difficulty === "hard") {
+          for (let i = 6; i <= 10; i++) state.selectedTables.add(i);
+        } else {
+          for (let i = 1; i <= 10; i++) state.selectedTables.add(i);
+        }
+      }
+
       function buildTableSelector() {
         tableGrid.innerHTML = "";
         for (let n = 1; n <= 10; n++) {
@@ -1452,7 +1687,6 @@
           btn.addEventListener("click", () => {
             playClickSfx();
             if (state.selectedTables.has(n)) {
-              // Keep at least 1 table selected
               if (state.selectedTables.size > 1) {
                 state.selectedTables.delete(n);
                 btn.classList.remove("active");
@@ -1480,6 +1714,17 @@
         }
       }
 
+      // Start any operation directly on click!
+      document.querySelectorAll("[data-op]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.operation = btn.dataset.op;
+          state.customTablesActive = false;
+          syncTablesFromDifficulty();
+          playCorrectSfx(false);
+          startGame();
+        });
+      });
+
       // Buddy selection
       buddyRow.addEventListener("click", (e) => {
         const btn = e.target.closest(".buddy-btn");
@@ -1491,7 +1736,73 @@
         state.buddyName = btn.dataset.name;
       });
 
-      // Presets
+      // Difficulty selection
+      diffRow.addEventListener("click", (e) => {
+        const btn = e.target.closest(".opt-btn");
+        if (!btn) return;
+        playClickSfx();
+        diffRow.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.difficulty = btn.dataset.diff;
+        syncTablesFromDifficulty();
+      });
+
+      // Answer Mode selection
+      modeRow.addEventListener("click", (e) => {
+        const btn = e.target.closest(".opt-btn");
+        if (!btn) return;
+        playClickSfx();
+        modeRow.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.dataset.mode;
+        updateQuickModeBtn();
+      });
+
+      function updateQuickModeBtn() {
+        quickModeBtn.textContent = state.mode === "choice" ? "🎨 4 Seçenek" : "⌨️ Sayı Yazma";
+      }
+
+      // In-game quick answer mode toggle
+      quickModeBtn.addEventListener("click", () => {
+        playClickSfx();
+        state.mode = state.mode === "choice" ? "type" : "choice";
+        modeRow.querySelectorAll(".opt-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.mode === state.mode);
+        });
+        updateQuickModeBtn();
+        if (state.inGame && !state.locked && state.currentQ) {
+          state.typedValue = "";
+          if (state.mode === "choice") {
+            choicesGrid.classList.remove("hidden");
+            typingArea.classList.add("hidden");
+            renderChoices(state.currentQ);
+          } else {
+            choicesGrid.classList.add("hidden");
+            typingArea.classList.remove("hidden");
+            typedDisplay.textContent = "?";
+          }
+        }
+      });
+
+      // Custom table selector modal (in-game for mul & div)
+      customTablesBtn.addEventListener("click", () => {
+        playClickSfx();
+        tablesPickTitle.textContent = state.operation === "div"
+          ? "🔢 Hangi Sayılara Bölelim? (1–10)"
+          : "🔢 Hangi Çarpım Sayıları Olsun? (1–10)";
+        buildTableSelector();
+        tablesPickModal.classList.remove("hidden");
+      });
+
+      closeTablesPickBtn.addEventListener("click", () => {
+        playClickSfx();
+        tablesPickModal.classList.add("hidden");
+      });
+
+      tablesPickModal.addEventListener("click", (e) => {
+        if (e.target === tablesPickModal) tablesPickModal.classList.add("hidden");
+      });
+
       document.querySelectorAll(".preset-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
           playClickSfx();
@@ -1508,14 +1819,11 @@
         });
       });
 
-      // Mode selection
-      document.querySelectorAll(".mode-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          playClickSfx();
-          document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          state.mode = btn.dataset.mode;
-        });
+      applyTablesBtn.addEventListener("click", () => {
+        playClickSfx();
+        state.customTablesActive = true;
+        tablesPickModal.classList.add("hidden");
+        if (state.inGame) nextQuestion();
       });
 
       // Sound toggle
@@ -1548,11 +1856,200 @@
         homeBtn.classList.add("hidden");
       });
 
-      // Start button
-      startGameBtn.addEventListener("click", () => {
-        playCorrectSfx(false);
-        startGame();
-      });
+      // =====================
+      // Question Generators for All 4 Operations
+      // =====================
+      function generateFreshOperationQuestion(op) {
+        let a, b, answer;
+
+        if (op === "add") {
+          if (state.difficulty === "easy") {
+            a = randInt(1, 10);
+            b = randInt(1, 10);
+          } else if (state.difficulty === "normal") {
+            // Mix of 2-digit + 1-digit and 2-digit + 2-digit (sum <= 99)
+            if (Math.random() < 0.45) {
+              a = randInt(8, 35);
+              b = randInt(2, 15);
+            } else {
+              a = randInt(10, 45);
+              b = randInt(10, 45);
+            }
+          } else {
+            // Harder two-digit addition up to 100
+            a = randInt(18, 65);
+            b = randInt(15, 99 - a);
+          }
+          answer = a + b;
+        } else if (op === "sub") {
+          if (state.difficulty === "easy") {
+            a = randInt(4, 20);
+            b = randInt(1, a - 1);
+          } else if (state.difficulty === "normal") {
+            a = randInt(12, 50);
+            b = randInt(3, a - 2);
+          } else {
+            a = randInt(35, 99);
+            b = randInt(12, a - 5);
+          }
+          answer = a - b;
+        } else if (op === "mul") {
+          const tablesArr = Array.from(state.selectedTables);
+          const base = tablesArr[Math.floor(Math.random() * tablesArr.length)];
+          const other = state.difficulty === "hard" && !state.customTablesActive
+            ? randInt(2, 10)
+            : randInt(1, 10);
+          if (Math.random() < 0.5) {
+            a = base;
+            b = other;
+          } else {
+            a = other;
+            b = base;
+          }
+          answer = a * b;
+        } else {
+          // Exact integer division (kalansız bölme): (divisor * quotient) ÷ divisor = quotient
+          const tablesArr = Array.from(state.selectedTables);
+          const filteredDivisors = tablesArr.length > 1 && !state.customTablesActive && state.difficulty !== "easy"
+            ? tablesArr.filter((n) => n >= 2)
+            : tablesArr;
+          const divisor = filteredDivisors[Math.floor(Math.random() * filteredDivisors.length)];
+          const quotient = state.difficulty === "hard" && !state.customTablesActive
+            ? randInt(3, 10)
+            : randInt(1, 10);
+          a = divisor * quotient;
+          b = divisor;
+          answer = quotient;
+        }
+
+        return {
+          op,
+          a,
+          b,
+          answer,
+          key: `${op}:${a}:${b}`,
+          isRetry: false
+        };
+      }
+
+      function generateChoices(q) {
+        const { op, a, b, answer } = q;
+        const set = new Set([answer]);
+        let candidates = [];
+
+        if (op === "mul") {
+          candidates = [
+            a * (b + 1),
+            a * Math.max(1, b - 1),
+            (a + 1) * b,
+            Math.max(1, a - 1) * b,
+            answer + 1,
+            answer - 1,
+            answer + 2,
+            answer - 2,
+            answer + 10,
+            answer - 10,
+            a + b
+          ];
+        } else if (op === "div") {
+          candidates = [
+            answer + 1,
+            answer - 1,
+            answer + 2,
+            answer - 2,
+            answer + 3,
+            answer - 3,
+            b,
+            answer + 4
+          ];
+        } else if (op === "add") {
+          candidates = [
+            answer + 1,
+            answer - 1,
+            answer + 2,
+            answer - 2,
+            answer + 10,
+            answer - 10,
+            answer + 3,
+            answer - 3,
+            answer + 9,
+            answer - 9
+          ];
+        } else {
+          // sub
+          candidates = [
+            answer + 1,
+            answer - 1,
+            answer + 2,
+            answer - 2,
+            answer + 10,
+            answer - 10,
+            answer + 3,
+            answer - 3,
+            answer + 5,
+            answer - 5
+          ];
+        }
+
+        const maxVal = op === "div" ? 20 : 120;
+        candidates = candidates.filter((v) => Number.isInteger(v) && v >= 0 && v <= maxVal && v !== answer);
+
+        // Shuffle candidates
+        for (let i = candidates.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+        }
+
+        for (const c of candidates) {
+          if (set.size >= 4) break;
+          set.add(c);
+        }
+
+        let guard = 0;
+        while (set.size < 4 && guard < 40) {
+          guard++;
+          const delta = randInt(-6, 6);
+          const fallback = Math.max(0, answer + delta);
+          if (fallback !== answer) set.add(fallback);
+        }
+
+        const arr = Array.from(set);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function buildHintText(q) {
+        const { op, a, b, answer } = q;
+        if (op === "mul") {
+          const small = Math.min(a, b);
+          const big = Math.max(a, b);
+          if (small <= 6) {
+            const sumExpr = Array(small).fill(big).join(" + ");
+            return `💡 İpucu: ${small} tane ${big} → ${sumExpr} = ${answer}`;
+          }
+          return `💡 Doğru cevap: ${a} × ${b} = ${answer}`;
+        }
+        if (op === "div") {
+          return `💡 İpucu: ${a} ÷ ${b} = ${answer} çünkü ${b} × ${answer} = ${a}`;
+        }
+        if (op === "sub") {
+          return `💡 İpucu: ${a} − ${b} = ${answer} çünkü ${answer} + ${b} = ${a}`;
+        }
+        // add
+        if (a >= 10 && b >= 10) {
+          const aTens = Math.floor(a / 10) * 10;
+          const aOnes = a % 10;
+          const bTens = Math.floor(b / 10) * 10;
+          const bOnes = b % 10;
+          return `💡 İpucu: (${aTens} + ${bTens}) + (${aOnes} + ${bOnes}) = ${answer}`;
+        }
+        const big = Math.max(a, b);
+        const small = Math.min(a, b);
+        return `💡 İpucu: ${big}’den ${small} ileri sayarsan ${answer} olur!`;
+      }
 
       // =====================
       // Core Game & Spaced Repetition Logic
@@ -1568,6 +2065,17 @@
         state.retryQueue = [];
         state.lastKey = null;
 
+        const meta = OP_META[state.operation];
+        activeOpBadge.textContent = meta.label;
+        activeOpBadge.className = `active-op-badge ${meta.badgeCls}`;
+
+        if (state.operation === "mul" || state.operation === "div") {
+          customTablesBtn.classList.remove("hidden");
+        } else {
+          customTablesBtn.classList.add("hidden");
+        }
+
+        updateQuickModeBtn();
         mascotAvatar.textContent = state.buddyEmoji;
         startScreen.classList.add("hidden");
         gameScreen.classList.remove("hidden");
@@ -1588,52 +2096,40 @@
         if (dueIndex !== -1) {
           const [retryItem] = state.retryQueue.splice(dueIndex, 1);
           return {
+            op: retryItem.op,
             a: retryItem.a,
             b: retryItem.b,
-            answer: retryItem.a * retryItem.b,
+            answer: retryItem.answer,
             key: retryItem.key,
             isRetry: true
           };
         }
 
-        // 2. Otherwise pick a fresh multiplication question from selected tables (1..10)
-        const tablesArr = Array.from(state.selectedTables);
-        let a, b, key;
-        let attempts = 0;
+        // 2. Otherwise generate a fresh question for the active operation
         const queuedKeys = new Set();
         state.retryQueue.forEach((item) => {
-          queuedKeys.add(`${item.a}x${item.b}`);
-          queuedKeys.add(`${item.b}x${item.a}`);
+          queuedKeys.add(item.key);
+          if (item.op === "mul" || item.op === "add") {
+            queuedKeys.add(`${item.op}:${item.b}:${item.a}`);
+          }
         });
 
+        const ops = ["add", "sub", "mul", "div"];
+        let q;
+        let attempts = 0;
         do {
-          const base = tablesArr[Math.floor(Math.random() * tablesArr.length)];
-          const other = Math.floor(Math.random() * 10) + 1;
-          // Randomly swap order sometimes so the student practices both 3×7 and 7×3
-          if (Math.random() < 0.5) {
-            a = base;
-            b = other;
-          } else {
-            a = other;
-            b = base;
-          }
-          key = `${a}x${b}`;
+          const op = state.operation === "mix"
+            ? ops[Math.floor(Math.random() * ops.length)]
+            : state.operation;
+          q = generateFreshOperationQuestion(op);
           attempts++;
-        } while ((key === state.lastKey || queuedKeys.has(key)) && attempts < 30);
+        } while ((q.key === state.lastKey || queuedKeys.has(q.key)) && attempts < 30);
 
-        return {
-          a,
-          b,
-          answer: a * b,
-          key,
-          isRetry: false
-        };
+        return q;
       }
 
       function scheduleRetry(q) {
-        // Schedule this exact question to reappear after 2 or 3 other questions!
-        // Example: missed on Q1 -> gap=2 means Q2, Q3 are other questions, Q4 is the retry (dueAt = 1 + 1 + 2 = 4)
-        // gap=3 means Q2, Q3, Q4 are other questions, Q5 is the retry (dueAt = 1 + 1 + 3 = 5)
+        // Schedule this exact question to reappear after 2 or 3 other questions
         const interveningQuestions = Math.random() < 0.5 ? 2 : 3;
         const dueAt = state.questionIndex + 1 + interveningQuestions;
 
@@ -1643,59 +2139,17 @@
           existing.wrongCount += 1;
         } else {
           state.retryQueue.push({
+            op: q.op,
             a: q.a,
             b: q.b,
+            answer: q.answer,
             key: q.key,
             dueAt,
             wrongCount: 1
           });
         }
-        // Keep queue ordered by earliest dueAt
         state.retryQueue.sort((x, y) => x.dueAt - y.dueAt);
         updateRetryPill();
-      }
-
-      function generateChoices(a, b) {
-        const correct = a * b;
-        const set = new Set([correct]);
-
-        // Kid-friendly plausible distractors (nearby multiples & slight offsets)
-        const candidates = [
-          a * (b + 1),
-          a * Math.max(1, b - 1),
-          (a + 1) * b,
-          Math.max(1, a - 1) * b,
-          correct + 1,
-          correct - 1,
-          correct + 2,
-          correct - 2,
-          correct + 10,
-          correct - 10,
-          a + b
-        ].filter((v) => v > 0 && v <= 100 && v !== correct);
-
-        // Shuffle candidates
-        for (let i = candidates.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-        }
-
-        for (const c of candidates) {
-          if (set.size >= 4) break;
-          set.add(c);
-        }
-
-        while (set.size < 4) {
-          const fallback = Math.max(1, correct + Math.floor(Math.random() * 15) - 7);
-          if (fallback !== correct) set.add(fallback);
-        }
-
-        const arr = Array.from(set);
-        for (let i = arr.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        return arr;
       }
 
       function nextQuestion() {
@@ -1709,15 +2163,16 @@
         state.currentQ = q;
         state.lastKey = q.key;
 
-        // Render equation
+        const opMeta = OP_META[q.op];
         numAEl.textContent = q.a;
+        opSignEl.textContent = opMeta.symbol;
+        opSignEl.className = `eq-op ${opMeta.symCls}`;
         numBEl.textContent = q.b;
         answerSlot.textContent = "?";
         answerSlot.className = "eq-qmark";
 
-        // Animate question card
         questionBox.classList.remove("pop-in", "is-retry");
-        void questionBox.offsetWidth; // trigger reflow
+        void questionBox.offsetWidth;
         questionBox.classList.add("pop-in");
 
         if (q.isRetry) {
@@ -1728,7 +2183,7 @@
           retryBadge.classList.add("hidden");
           setSpeech(
             state.questionIndex === 1
-              ? `Merhaba! Ben ${state.buddyName}. Haydi ilk soruyu çözelim! 🌟`
+              ? `Merhaba! Ben ${state.buddyName}. ${OP_META[state.operation].intro}`
               : "Sence doğru cevap hangisi? 🤔✨",
             "normal"
           );
@@ -1750,7 +2205,7 @@
       }
 
       function renderChoices(q) {
-        const choices = generateChoices(q.a, q.b);
+        const choices = generateChoices(q);
         choicesGrid.innerHTML = "";
         choices.forEach((val, idx) => {
           const btn = document.createElement("button");
@@ -1776,22 +2231,12 @@
         mascotAvatar.classList.add(cls);
       }
 
-      function buildHintText(a, b) {
-        const ans = a * b;
-        const small = Math.min(a, b);
-        const big = Math.max(a, b);
-        if (small <= 6) {
-          const sumExpr = Array(small).fill(big).join(" + ");
-          return `💡 İpucu: ${small} tane ${big} → ${sumExpr} = ${ans}`;
-        }
-        return `💡 Doğru cevap: ${a} × ${b} = ${ans}`;
-      }
-
       function handleAnswer(givenVal, clickedBtn = null) {
         if (state.locked || !state.currentQ) return;
         state.locked = true;
 
         const q = state.currentQ;
+        const sym = OP_META[q.op].symbol;
         const isCorrect = Number(givenVal) === q.answer;
 
         if (isCorrect) {
@@ -1813,7 +2258,6 @@
             });
           }
 
-          // Check sticker reward every 5 correct answers
           let unlockedSticker = null;
           if (state.score % 5 === 0) {
             const idx = (Math.floor(state.score / 5) - 1) % STICKER_POOL.length;
@@ -1851,7 +2295,6 @@
             if (state.inGame) nextQuestion();
           }, isBigMoment ? 1650 : 1200);
         } else {
-          // Wrong answer: gentle encouragement + schedule retry 2-3 questions later!
           state.streak = 0;
           scheduleRetry(q);
           updateStatsUI();
@@ -1877,18 +2320,18 @@
             });
           }
 
-          visualHint.textContent = buildHintText(q.a, q.b);
+          visualHint.textContent = buildHintText(q);
           visualHint.classList.remove("hidden");
 
           setSpeech(
-            `Neredeyse! 😊 ${q.a} × ${q.b} = ${q.answer}. Hiç sorun değil, 2–3 soru sonra tekrar soracağım! 💪`,
+            `Neredeyse! 😊 ${q.a} ${sym} ${q.b} = ${q.answer}. Hiç sorun değil, 2–3 soru sonra tekrar soracağım! 💪`,
             "retry-info"
           );
 
           nextBtnWrap.classList.remove("hidden");
           state.pendingTimer = setTimeout(() => {
             if (state.inGame) nextQuestion();
-          }, 3200);
+          }, 3400);
         }
       }
 
@@ -1926,9 +2369,9 @@
       });
 
       window.addEventListener("keydown", (e) => {
-        if (!state.inGame || !tableModal.classList.contains("hidden")) return;
+        const modalOpen = !tableModal.classList.contains("hidden") || !tablesPickModal.classList.contains("hidden");
+        if (!state.inGame || modalOpen) return;
 
-        // If waiting after a mistake, Enter or Space advances immediately
         if (state.locked && !nextBtnWrap.classList.contains("hidden")) {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
@@ -1946,7 +2389,6 @@
             handleKeyInput("ok");
           }
         } else if (state.mode === "choice" && !state.locked) {
-          // Optional 1-4 keyboard shortcuts for choices
           if (e.key >= "1" && e.key <= "4") {
             const idx = Number(e.key) - 1;
             const btn = choicesGrid.children[idx];
@@ -2007,8 +2449,8 @@
       }
 
       // Initialize
-      buildTableSelector();
       buildReferenceModal();
+      buildTableSelector();
     })();
   </script>
 </body>
