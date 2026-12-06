@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌟 Neşeli Çarpım Tablosu Oyunu</title>
+  <style>
+    :root {
+      --bg-top: #cfefff;
+      --bg-mid: #eef9ff;
+      --bg-bottom: #fff6d6;
+      --card-bg: #ffffff;
+      --text-main: #2b2d42;
+      --text-soft: #5c6378;
+      --primary: #ff6b6b;
+      --primary-dark: #d94848;
+      --secondary: #4ecdc4;
+      --secondary-dark: #2ea89f;
+      --accent: #ffd166;
+      --accent-dark: #e0a82e;
+      --purple: #9b72ff;
+      --purple-dark: #7446e0;
+      --green: #38d39f;
+      --green-dark: #1fa87a;
+      --orange: #ff9f43;
+      --orange-dark: #df7b1c;
+      --blue: #4ea8ff;
+      --blue-dark: #257ed6;
+      --pink: #ff78b8;
+      --pink-dark: #d94d90;
+      --shadow-soft: 0 14px 35px rgba(43, 45, 66, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Nunito", "Fredoka", "Comic Sans MS", "Chalkboard SE", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    /* Decorative floating sky elements */
+    .sky-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .cloud {
+      position: absolute;
+      font-size: 3.6rem;
+      opacity: 0.55;
+      animation: drift linear infinite;
+      filter: drop-shadow(0 6px 10px rgba(78, 168, 255, 0.15));
+    }
+
+    .cloud.c1 { top: 6%; left: -10%; animation-duration: 38s; }
+    .cloud.c2 { top: 18%; left: -12%; animation-duration: 52s; animation-delay: -16s; font-size: 2.8rem; }
+    .cloud.c3 { top: 72%; left: -10%; animation-duration: 45s; animation-delay: -28s; font-size: 3.1rem; }
+
+    .twinkle {
+      position: absolute;
+      font-size: 1.7rem;
+      opacity: 0.55;
+      animation: floatBob 4s ease-in-out infinite;
+    }
+    .twinkle.t1 { top: 10%; right: 10%; animation-delay: 0s; }
+    .twinkle.t2 { top: 28%; left: 7%; animation-delay: 1.2s; }
+    .twinkle.t3 { bottom: 14%; right: 8%; animation-delay: 2.1s; }
+    .twinkle.t4 { bottom: 20%; left: 9%; animation-delay: 0.7s; }
+
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to { transform: translateX(125vw); }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-12px) rotate(8deg); }
+    }
+
+    /* Celebration canvas overlay */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Floating celebration banner */
+    #celebrationBanner {
+      position: fixed;
+      top: 18%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.4);
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(135deg, #fff9db, #ffffff);
+      border: 4px solid #ffd166;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: clamp(1.3rem, 3.8vw, 2rem);
+      font-weight: 900;
+      color: #ff6b6b;
+      box-shadow: 0 14px 30px rgba(255, 107, 107, 0.28);
+      white-space: nowrap;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+
+    #celebrationBanner.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Main App Container */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--purple-dark);
+      box-shadow: 0 6px 16px rgba(43, 45, 66, 0.08);
+      border: 2px solid rgba(155, 114, 255, 0.2);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      border: none;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 0 #d9e6f2, 0 8px 16px rgba(43, 45, 66, 0.08);
+      border: 2px solid #e6f0fa;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .icon-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #d9e6f2;
+    }
+
+    /* Card container */
+    .card {
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: clamp(20px, 4vw, 34px);
+      box-shadow: var(--shadow-soft), 0 8px 0 rgba(78, 168, 255, 0.18);
+      border: 4px solid #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Start Screen */
+    .hero-title {
+      text-align: center;
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 4.8vw, 2.5rem);
+      font-weight: 900;
+      color: #ff5e7e;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      text-align: center;
+      margin: 0 0 22px;
+      font-size: 1.08rem;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .section-label {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buddy Picker */
+    .buddy-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .buddy-btn {
+      background: #f5f9ff;
+      border: 3px solid #dcebff;
+      border-radius: 20px;
+      padding: 10px 4px;
+      font-size: 2rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .buddy-btn span.bname {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-soft);
+    }
+
+    .buddy-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .buddy-btn.selected {
+      background: #fff4cc;
+      border-color: #ffb703;
+      box-shadow: 0 5px 0 #f4a261;
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    /* Table Selector */
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-chip {
+      border: none;
+      background: #eef4ff;
+      color: #3a5ba0;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .preset-chip:hover {
+      background: #dce9ff;
+      transform: translateY(-1px);
+    }
+
+    .table-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .table-chip {
+      border: 3px solid #d9e8ff;
+      background: #f7fbff;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 1.25rem;
+      font-weight: 900;
+      padding: 12px 6px;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      box-shadow: 0 4px 0 #d9e8ff;
+    }
+
+    .table-chip.active {
+      background: linear-gradient(180deg, #62d9b0 0%, #38d39f 100%);
+      border-color: #21b885;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #1b996f;
+    }
+
+    .table-chip:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1b996f;
+    }
+
+    /* Mode Selector */
+    .mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      border: 3px solid #e5e7f5;
+      background: #f9faff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: #f2ebff;
+      border-color: var(--purple);
+      color: var(--purple-dark);
+      box-shadow: 0 4px 0 #c5b0ff;
+    }
+
+    /* Big Start Button */
+    .start-cta {
+      margin-top: 24px;
+      width: 100%;
+      border: none;
+      background: linear-gradient(180deg, #ff7e7e 0%, #ff5773 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.45rem;
+      font-weight: 900;
+      padding: 18px 24px;
+      border-radius: 24px;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #d63956, 0 14px 25px rgba(255, 87, 115, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .start-cta:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
+
+    .start-cta:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 #d63956;
+    }
+
+    /* Game Screen Stats */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-pill {
+      background: #f6fbff;
+      border: 2px solid #e1effd;
+      border-radius: 18px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-soft);
+      display: block;
+    }
+
+    .stat-value {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .stat-pill.streak-hot {
+      background: #fff5e1;
+      border-color: #ffbe55;
+      animation: pulseWarm 0.6s ease;
+    }
+
+    @keyframes pulseWarm {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    /* Mascot Stage */
+    .mascot-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      min-height: 76px;
+    }
+
+    .mascot-avatar {
+      font-size: 3.8rem;
+      line-height: 1;
+      display: inline-block;
+      transition: transform 0.25s ease;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.1));
+    }
+
+    .mascot-avatar.happy {
+      animation: mascotDance 0.7s ease-in-out;
+    }
+
+    .mascot-avatar.oops {
+      animation: mascotWobble 0.55s ease-in-out;
+    }
+
+    @keyframes mascotDance {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.28) translateY(-14px) rotate(-14deg); }
+      55% { transform: scale(1.22) translateY(-10px) rotate(14deg); }
+      80% { transform: scale(1.12) translateY(-4px) rotate(-6deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes mascotWobble {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-8px) rotate(-8deg); }
+      55% { transform: translateX(8px) rotate(8deg); }
+      80% { transform: translateX(-4px) rotate(-4deg); }
+    }
+
+    .speech-bubble {
+      background: #f5f2ff;
+      border: 3px solid #dfd3ff;
+      border-radius: 22px;
+      padding: 11px 18px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #4b328a;
+      position: relative;
+      max-width: 440px;
+      line-height: 1.35;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 8px 12px 8px 0;
+      border-style: solid;
+      border-color: transparent #dfd3ff transparent transparent;
+    }
+
+    .speech-bubble.good {
+      background: #e8fff5;
+      border-color: #7ee3be;
+      color: #167a57;
+    }
+    .speech-bubble.good::before {
+      border-color: transparent #7ee3be transparent transparent;
+    }
+
+    .speech-bubble.retry-info {
+      background: #fff4e5;
+      border-color: #ffc57a;
+      color: #9e5300;
+    }
+    .speech-bubble.retry-info::before {
+      border-color: transparent #ffc57a transparent transparent;
+    }
+
+    /* Question Display Box */
+    .question-box {
+      background: linear-gradient(135deg, #f3f9ff 0%, #fff8eb 100%);
+      border: 4px dashed #9bd0ff;
+      border-radius: 28px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .question-box.is-retry {
+      border-color: #ffa94d;
+      background: linear-gradient(135deg, #fff6e6 0%, #fff0f6 100%);
+    }
+
+    .question-box.pop-in {
+      animation: cardPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes cardPop {
+      0% { transform: scale(0.92); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .retry-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ff9f43;
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 0 #d4761c;
+    }
+
+    .equation {
+      font-size: clamp(2.8rem, 10vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .eq-num {
+      color: #2c6bed;
+    }
+
+    .eq-op {
+      color: #ff6b6b;
+    }
+
+    .eq-qmark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 78px;
+      height: 76px;
+      padding: 0 14px;
+      background: #ffffff;
+      border: 4px solid #ffd166;
+      border-radius: 20px;
+      color: #ff9f43;
+      box-shadow: inset 0 4px 0 rgba(255, 209, 102, 0.25);
+    }
+
+    .eq-qmark.solved {
+      background: #38d39f;
+      border-color: #1fa87a;
+      color: #ffffff;
+      animation: popAnswer 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .eq-qmark.revealed {
+      background: #ff9f43;
+      border-color: #df7b1c;
+      color: #ffffff;
+    }
+
+    @keyframes popAnswer {
+      0% { transform: scale(0.75); }
+      60% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    .visual-hint {
+      margin-top: 12px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #9c5200;
+      background: rgba(255, 255, 255, 0.85);
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 14px;
+      border: 2px solid #ffd59e;
+    }
+
+    /* Choice Buttons */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .choice-btn {
+      border: none;
+      border-radius: 24px;
+      padding: 20px 12px;
+      font-family: inherit;
+      font-size: clamp(1.8rem, 6vw, 2.4rem);
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      position: relative;
+    }
+
+    .choice-btn.c-0 { background: linear-gradient(180deg, #62b6ff, #3b96f5); box-shadow: 0 7px 0 #1d6fc4; }
+    .choice-btn.c-1 { background: linear-gradient(180deg, #b388ff, #8c5cf7); box-shadow: 0 7px 0 #6436cc; }
+    .choice-btn.c-2 { background: linear-gradient(180deg, #ff8ec7, #f55ea8); box-shadow: 0 7px 0 #c9347e; }
+    .choice-btn.c-3 { background: linear-gradient(180deg, #ffb85c, #f59425); box-shadow: 0 7px 0 #c96f0a; }
+
+    .choice-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      filter: brightness(1.05);
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-btn.correct-hit {
+      background: linear-gradient(180deg, #4be3ae, #24c48e) !important;
+      box-shadow: 0 7px 0 #149166 !important;
+      transform: scale(1.04);
+      z-index: 2;
+    }
+
+    .choice-btn.wrong-hit {
+      background: linear-gradient(180deg, #ff8787, #fa5252) !important;
+      box-shadow: 0 7px 0 #c92a2a !important;
+      animation: shakeWrong 0.42s ease;
+    }
+
+    .choice-btn.dimmed {
+      opacity: 0.45;
+      transform: scale(0.96);
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      45% { transform: translateX(8px); }
+      70% { transform: translateX(-5px); }
+      88% { transform: translateX(4px); }
+    }
+
+    /* Typing Mode */
+    .keypad-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .typed-display {
+      width: 100%;
+      max-width: 320px;
+      height: 64px;
+      border-radius: 20px;
+      border: 4px solid #9bd0ff;
+      background: #f8fcff;
+      font-size: 2.2rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 56px;
+      color: var(--text-main);
+      letter-spacing: 3px;
+    }
+
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .num-btn {
+      border: none;
+      background: #f0f6ff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1.65rem;
+      font-weight: 900;
+      padding: 14px 8px;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #cbdef8;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .num-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #cbdef8;
+    }
+
+    .num-btn.del-btn {
+      background: #ffe9e9;
+      color: #d63956;
+      box-shadow: 0 5px 0 #f4b8c2;
+    }
+
+    .num-btn.ok-btn {
+      background: linear-gradient(180deg, #4be3ae, #24c48e);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #149166;
+    }
+
+    /* Continue button after mistake */
+    .next-btn-wrap {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .next-btn {
+      border: none;
+      background: linear-gradient(180deg, #ffba52, #ff9624);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.12rem;
+      font-weight: 900;
+      padding: 12px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #cc6f0a;
+      transition: transform 0.12s ease;
+    }
+
+    .next-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #cc6f0a;
+    }
+
+    /* Progress & Stickers Tray */
+    .reward-tray {
+      margin-top: 18px;
+      background: #fbfaff;
+      border: 2px solid #eae2ff;
+      border-radius: 20px;
+      padding: 12px 16px;
+    }
+
+    .reward-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .retry-pool-pill {
+      background: #fff1db;
+      color: #b86200;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      border: 1.5px solid #ffd296;
+    }
+
+    .progress-track {
+      height: 14px;
+      background: #ebe6ff;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffd166, #ff6b6b, #9b72ff);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stickers-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 32px;
+      align-items: center;
+    }
+
+    .sticker-item {
+      font-size: 1.55rem;
+      display: inline-block;
+      animation: stickerPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .sticker-empty {
+      font-size: 0.85rem;
+      color: #8c92a8;
+      font-weight: 700;
+    }
+
+    @keyframes stickerPop {
+      0% { transform: scale(0) rotate(-30deg); }
+      70% { transform: scale(1.35) rotate(10deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Reference Table Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 45, 66, 0.48);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--purple-dark);
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 10px;
+    }
+
+    .ref-box {
+      background: #f7fbff;
+      border: 2px solid #dcebff;
+      border-radius: 16px;
+      padding: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .ref-box h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: #ff5e7e;
+      text-align: center;
+      border-bottom: 2px dashed #e2ecfa;
+      padding-bottom: 4px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 560px) {
+      .buddy-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .mascot-stage {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .speech-bubble::before {
+        display: none;
+      }
+      .speech-bubble {
+        text-align: center;
+      }
+      .mode-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative Sky Background -->
+  <div class="sky-decor" aria-hidden="true">
+    <div class="cloud c1">☁️</div>
+    <div class="cloud c2">☁️</div>
+    <div class="cloud c3">☁️</div>
+    <div class="twinkle t1">⭐</div>
+    <div class="twinkle t2">🌈</div>
+    <div class="twinkle t3">🎈</div>
+    <div class="twinkle t4">✨</div>
+  </div>
+
+  <!-- Full-screen Celebration Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Pop-up Celebration Banner -->
+  <div id="celebrationBanner" aria-live="polite">🎉 HARİKA! 🎉</div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-pill">🌟 Çarpım Tablosu Macerası</div>
+      <div class="top-actions">
+        <button id="tableHelpBtn" class="icon-btn" type="button" title="Çarpım Tablosuna Bak">📖 Tablo</button>
+        <button id="soundToggleBtn" class="icon-btn" type="button" title="Sesi Aç / Kapat">🔊 Ses Açık</button>
+        <button id="homeBtn" class="icon-btn hidden" type="button" title="Ana Menüye Dön">🏠 Menü</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <main id="startScreen" class="card">
+      <h1 class="hero-title">🥳 Çarpım Tablosu Oyunu! 🚀</h1>
+      <p class="hero-sub">Doğru bil, ekranı kutlamalarla doldur! Yanlış yaparsan üzülme, birazdan tekrar şansın olacak 💪</p>
+
+      <div class="section-label">
+        <span>🐾 Oyun Arkadaşını Seç</span>
+      </div>
+      <div class="buddy-row" id="buddyRow">
+        <button type="button" class="buddy-btn selected" data-emoji="🦄" data-name="Tek Boynuz">🦄<span class="bname">Tek Boynuz</span></button>
+        <button type="button" class="buddy-btn" data-emoji="🦖" data-name="Dino">🦖<span class="bname">Dino</span></button>
+        <button type="button" class="buddy-btn" data-emoji="🐼" data-name="Panda">🐼<span class="bname">Panda</span></button>
+        <button type="button" class="buddy-btn" data-emoji="🦊" data-name="Tilki">🦊<span class="bname">Tilki</span></button>
+        <button type="button" class="buddy-btn" data-emoji="🐱" data-name="Kedi">🐱<span class="bname">Kedi</span></button>
+        <button type="button" class="buddy-btn" data-emoji="🤖" data-name="Robot">🤖<span class="bname">Robot</span></button>
+      </div>
+
+      <div class="section-label">
+        <span>🔢 Hangi Sayılarla Oynayalım? (1–10)</span>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" data-preset="all">🌟 Tümü (1–10)</button>
+          <button type="button" class="preset-chip" data-preset="easy">🐣 Kolay (1–5)</button>
+          <button type="button" class="preset-chip" data-preset="hard">🦁 Zor (6–10)</button>
+        </div>
+      </div>
+      <div class="table-grid" id="tableGrid"></div>
+
+      <div class="section-label">
+        <span>🎮 Nasıl Cevap Vermek İstersin?</span>
+      </div>
+      <div class="mode-row">
+        <button type="button" class="mode-btn active" data-mode="choice">🎨 4 Seçenekli (Kolay)</button>
+        <button type="button" class="mode-btn" data-mode="type">⌨️ Sayı Yazarak (Usta)</button>
+      </div>
+
+      <button type="button" id="startGameBtn" class="start-cta">
+        <span>🚀 Oyuna Başla!</span>
+      </button>
+    </main>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="card hidden" aria-live="polite">
+      <div class="stats-bar">
+        <div class="stat-pill">
+          <span class="stat-label">⭐ Doğru</span>
+          <span class="stat-value" id="scoreVal">0</span>
+        </div>
+        <div class="stat-pill" id="streakPill">
+          <span class="stat-label">🔥 Seri</span>
+          <span class="stat-value" id="streakVal">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">🏆 Çıkartma</span>
+          <span class="stat-value" id="stickerCountVal">0</span>
+        </div>
+      </div>
+
+      <div class="mascot-stage">
+        <div id="mascotAvatar" class="mascot-avatar">🦄</div>
+        <div id="speechBubble" class="speech-bubble">Hazırsan başlayalım! Sana çok güveniyorum 🌟</div>
+      </div>
+
+      <div id="questionBox" class="question-box">
+        <div id="retryBadge" class="retry-badge hidden">🔄 Tekrar Şansı! Bu sefer yaparsın 💪</div>
+        <div class="equation">
+          <span class="eq-num" id="numA">3</span>
+          <span class="eq-op">×</span>
+          <span class="eq-num" id="numB">4</span>
+          <span class="eq-op">=</span>
+          <span class="eq-qmark" id="answerSlot">?</span>
+        </div>
+        <div id="visualHint" class="visual-hint hidden"></div>
+      </div>
+
+      <!-- 4-Choice Answer Buttons -->
+      <div id="choicesGrid" class="choices-grid"></div>
+
+      <!-- Typing Mode Numpad -->
+      <div id="typingArea" class="keypad-wrap hidden">
+        <div id="typedDisplay" class="typed-display">?</div>
+        <div class="numpad-grid" id="numpadGrid">
+          <button type="button" class="num-btn" data-key="1">1</button>
+          <button type="button" class="num-btn" data-key="2">2</button>
+          <button type="button" class="num-btn" data-key="3">3</button>
+          <button type="button" class="num-btn" data-key="4">4</button>
+          <button type="button" class="num-btn" data-key="5">5</button>
+          <button type="button" class="num-btn" data-key="6">6</button>
+          <button type="button" class="num-btn" data-key="7">7</button>
+          <button type="button" class="num-btn" data-key="8">8</button>
+          <button type="button" class="num-btn" data-key="9">9</button>
+          <button type="button" class="num-btn del-btn" data-key="del">⌫</button>
+          <button type="button" class="num-btn" data-key="0">0</button>
+          <button type="button" class="num-btn ok-btn" data-key="ok">✔</button>
+        </div>
+      </div>
+
+      <div id="nextBtnWrap" class="next-btn-wrap hidden">
+        <button type="button" id="nextQuestionBtn" class="next-btn">Sonraki Soru ➡️</button>
+      </div>
+
+      <!-- Progress & Sticker Collection -->
+      <div class="reward-tray">
+        <div class="reward-header">
+          <span id="nextStickerText">🎁 Yeni çıkartmaya 5 doğru kaldı!</span>
+          <span id="retryPoolPill" class="retry-pool-pill hidden">🔄 Tekrar sırası: 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="stickerProgressFill" class="progress-fill"></div>
+        </div>
+        <div id="stickersList" class="stickers-list">
+          <span class="sticker-empty">Her 5 doğru cevapta sürpriz bir çıkartma kazanırsın! 🌈</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Multiplication Reference Modal -->
+  <div id="tableModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Çarpım Tablosu">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>📖 1–10 Çarpım Tablosu</h2>
+        <button type="button" id="closeModalBtn" class="icon-btn">✖ Kapat</button>
+      </div>
+      <div class="ref-grid" id="refGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // =====================
+      // Game State & Config
+      // =====================
+      const state = {
+        buddyEmoji: "🦄",
+        buddyName: "Tek Boynuz",
+        selectedTables: new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
+        mode: "choice", // 'choice' | 'type'
+        soundOn: true,
+        inGame: false,
+        locked: false,
+        questionIndex: 0,
+        score: 0,
+        streak: 0,
+        stickers: [],
+        typedValue: "",
+        currentQ: null, // { a, b, answer, isRetry }
+        lastKey: null,
+        // Spaced repetition queue: { a, b, key, dueAt, wrongCount }
+        retryQueue: [],
+        pendingTimer: null
+      };
+
+      const STICKER_POOL = [
+        "🌟", "🦋", "🚀", "👑", "🌈", "🦖", "🍦", "🎈",
+        "🐬", "🎸", "🧁", "🦁", "🎨", "⚽", "🌸", "🏆",
+        "🧙‍♂️", "🐶", "🍕", "🛸", "💎", "🐙", "🍓", "🎉"
+      ];
+
+      const CHEER_MESSAGES = [
+        "Süpersin! Harika bir cevap! 🎉",
+        "Vay canına, çok hızlısın! 🚀",
+        "Tam isabet! Matematik yıldızısın! ⭐",
+        "Aferin sana! Çok güzel bildin! 🥳",
+        "Müthişsin! Böyle devam et! 🌈",
+        "Bravo! Zekan parlıyor! ✨",
+        "Şampiyon gibi çözdün! 🏆",
+        "Harika! Benimle dans et! 💃"
+      ];
+
+      const RETRY_SUCCESS_MESSAGES = [
+        "YAŞASIN! Bu sefer harika bildin! 🏆✨",
+        "Süpersin! Yanlışını düzelttin! 💪🌟",
+        "İşte bu! Hiç pes etmedin! 🎉🥳",
+        "Alkışlar sana! Tekrar sorusunu yendin! 👏🔥"
+      ];
+
+      const BANNER_TEXTS = [
+        "🎉 SÜPERSİN! 🎉",
+        "🌟 HARİKA! 🌟",
+        "🚀 MÜTHİŞ! 🚀",
+        "🥳 AFERİN! 🥳",
+        "🏆 ŞAMPİYON! 🏆",
+        "✨ TAM İSABET! ✨"
+      ];
+
+      // =====================
+      // DOM Elements
+      // =====================
+      const startScreen = document.getElementById("startScreen");
+      const gameScreen = document.getElementById("gameScreen");
+      const homeBtn = document.getElementById("homeBtn");
+      const soundToggleBtn = document.getElementById("soundToggleBtn");
+      const tableHelpBtn = document.getElementById("tableHelpBtn");
+      const tableModal = document.getElementById("tableModal");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const refGrid = document.getElementById("refGrid");
+
+      const buddyRow = document.getElementById("buddyRow");
+      const tableGrid = document.getElementById("tableGrid");
+      const startGameBtn = document.getElementById("startGameBtn");
+
+      const scoreVal = document.getElementById("scoreVal");
+      const streakVal = document.getElementById("streakVal");
+      const streakPill = document.getElementById("streakPill");
+      const stickerCountVal = document.getElementById("stickerCountVal");
+
+      const mascotAvatar = document.getElementById("mascotAvatar");
+      const speechBubble = document.getElementById("speechBubble");
+      const questionBox = document.getElementById("questionBox");
+      const retryBadge = document.getElementById("retryBadge");
+      const numAEl = document.getElementById("numA");
+      const numBEl = document.getElementById("numB");
+      const answerSlot = document.getElementById("answerSlot");
+      const visualHint = document.getElementById("visualHint");
+
+      const choicesGrid = document.getElementById("choicesGrid");
+      const typingArea = document.getElementById("typingArea");
+      const typedDisplay = document.getElementById("typedDisplay");
+      const numpadGrid = document.getElementById("numpadGrid");
+
+      const nextBtnWrap = document.getElementById("nextBtnWrap");
+      const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+
+      const nextStickerText = document.getElementById("nextStickerText");
+      const retryPoolPill = document.getElementById("retryPoolPill");
+      const stickerProgressFill = document.getElementById("stickerProgressFill");
+      const stickersList = document.getElementById("stickersList");
+      const celebrationBanner = document.getElementById("celebrationBanner");
+
+      // =====================
+      // Cheerful Web Audio SFX
+      // =====================
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, startOffset, duration, type = "triangle", volume = 0.14) {
+        if (!state.soundOn) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + startOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function playCorrectSfx(bigFanfare = false) {
+        if (bigFanfare) {
+          // Joyful major fanfare
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+            playTone(f, i * 0.075, 0.28, "triangle", 0.16);
+          });
+        } else {
+          // Bright marimba triad
+          [523.25, 659.25, 783.99].forEach((f, i) => {
+            playTone(f, i * 0.07, 0.22, "triangle", 0.14);
+          });
+        }
+      }
+
+      function playWrongSfx() {
+        // Gentle, friendly "boop-boop" (never harsh)
+        playTone(330, 0, 0.18, "sine", 0.11);
+        playTone(261.6, 0.14, 0.24, "sine", 0.11);
+      }
+
+      function playClickSfx() {
+        playTone(620, 0, 0.06, "sine", 0.06);
+      }
+
+      // =====================
+      // Celebration Canvas Engine
+      // =====================
+      const canvas = document.getElementById("fxCanvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function spawnCelebration(intensity = "normal") {
+        const w = canvas.width;
+        const h = canvas.height;
+        const colors = ["#ff6b6b", "#ffd166", "#38d39f", "#4ea8ff", "#9b72ff", "#ff78b8", "#ff9f43"];
+        const emojis = ["🎉", "⭐", "🌟", "🎈", "🦄", "🚀", "🌈", "🥳", "💫", "🏆", "🍭", "✨"];
+
+        // Pick a fun mix of celebration styles so every correct answer feels fresh!
+        const style = Math.floor(Math.random() * 4);
+        const countMult = intensity === "big" ? 1.7 : 1;
+
+        // 1. Always add bright confetti burst
+        const confettiCount = Math.round(48 * countMult);
+        const originX = style === 1 ? w * 0.2 : style === 2 ? w * 0.8 : w * 0.5;
+        const originY = style === 3 ? h * 0.85 : h * 0.42;
+
+        for (let i = 0; i < confettiCount; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (3 + Math.random() * 9) * (intensity === "big" ? 1.15 : 1);
+          particles.push({
+            kind: Math.random() < 0.3 ? "star" : "confetti",
+            x: originX + (Math.random() - 0.5) * 140,
+            y: originY + (Math.random() - 0.5) * 80,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (style === 3 ? 6 : 3.5),
+            gravity: 0.2,
+            size: 7 + Math.random() * 8,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.24,
+            life: 1,
+            decay: 0.011 + Math.random() * 0.009
+          });
+        }
+
+        // 2. Emoji fountain or rising balloons
+        const emojiCount = Math.round(14 * countMult);
+        const isBalloons = style === 3 || Math.random() < 0.35;
+        for (let i = 0; i < emojiCount; i++) {
+          const em = isBalloons && Math.random() < 0.55
+            ? "🎈"
+            : emojis[Math.floor(Math.random() * emojis.length)];
+
+          if (isBalloons) {
+            particles.push({
+              kind: "emoji",
+              emoji: em,
+              x: w * (0.1 + Math.random() * 0.8),
+              y: h + 30 + Math.random() * 90,
+              vx: (Math.random() - 0.5) * 1.8,
+              vy: -(4.2 + Math.random() * 3.8),
+              gravity: -0.02,
+              size: 28 + Math.random() * 18,
+              rot: (Math.random() - 0.5) * 0.4,
+              vrot: (Math.random() - 0.5) * 0.03,
+              life: 1,
+              decay: 0.009 + Math.random() * 0.005
+            });
+          } else {
+            const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.5;
+            const speed = 6 + Math.random() * 7;
+            particles.push({
+              kind: "emoji",
+              emoji: em,
+              x: w * 0.5 + (Math.random() - 0.5) * 200,
+              y: h * 0.55,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              gravity: 0.22,
+              size: 26 + Math.random() * 18,
+              rot: (Math.random() - 0.5) * 0.5,
+              vrot: (Math.random() - 0.5) * 0.08,
+              life: 1,
+              decay: 0.012 + Math.random() * 0.007
+            });
+          }
+        }
+
+        // 3. Big celebration adds twin side fireworks!
+        if (intensity === "big") {
+          [w * 0.22, w * 0.78].forEach((fx) => {
+            const fy = h * 0.3;
+            for (let i = 0; i < 26; i++) {
+              const a = (Math.PI * 2 * i) / 26;
+              const sp = 3.5 + Math.random() * 4.5;
+              particles.push({
+                kind: "star",
+                x: fx,
+                y: fy,
+                vx: Math.cos(a) * sp,
+                vy: Math.sin(a) * sp,
+                gravity: 0.12,
+                size: 9 + Math.random() * 5,
+                color: colors[i % colors.length],
+                rot: a,
+                vrot: 0.12,
+                life: 1,
+                decay: 0.014
+              });
+            }
+          });
+        }
+
+        if (!rafId) {
+          rafId = requestAnimationFrame(tickParticles);
+        }
+      }
+
+      function drawStar(cx, cy, spikes, outerR, innerR) {
+        let rot = (Math.PI / 2) * 3;
+        const step = Math.PI / spikes;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) {
+          ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+          ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function tickParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.rot += p.vrot;
+          p.life -= p.decay;
+
+          if (p.life <= 0 || p.y > canvas.height + 120 || p.y < -150) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+
+          if (p.kind === "confetti") {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          } else if (p.kind === "star") {
+            ctx.fillStyle = p.color;
+            drawStar(0, 0, 5, p.size, p.size * 0.45);
+          } else if (p.kind === "emoji") {
+            ctx.font = `${p.size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(p.emoji, 0, 0);
+          }
+          ctx.restore();
+        }
+
+        if (particles.length > 0) {
+          rafId = requestAnimationFrame(tickParticles);
+        } else {
+          rafId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      let bannerTimer = null;
+      function showBanner(text) {
+        clearTimeout(bannerTimer);
+        celebrationBanner.textContent = text;
+        celebrationBanner.classList.add("show");
+        bannerTimer = setTimeout(() => {
+          celebrationBanner.classList.remove("show");
+        }, 1050);
+      }
+
+      // =====================
+      // Setup UI Controls
+      // =====================
+      function buildTableSelector() {
+        tableGrid.innerHTML = "";
+        for (let n = 1; n <= 10; n++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "table-chip" + (state.selectedTables.has(n) ? " active" : "");
+          btn.textContent = `${n}’ler`;
+          btn.dataset.num = n;
+          btn.addEventListener("click", () => {
+            playClickSfx();
+            if (state.selectedTables.has(n)) {
+              // Keep at least 1 table selected
+              if (state.selectedTables.size > 1) {
+                state.selectedTables.delete(n);
+                btn.classList.remove("active");
+              }
+            } else {
+              state.selectedTables.add(n);
+              btn.classList.add("active");
+            }
+          });
+          tableGrid.appendChild(btn);
+        }
+      }
+
+      function buildReferenceModal() {
+        refGrid.innerHTML = "";
+        for (let n = 1; n <= 10; n++) {
+          const box = document.createElement("div");
+          box.className = "ref-box";
+          let lines = `<h3>${n}’ler</h3>`;
+          for (let m = 1; m <= 10; m++) {
+            lines += `<div>${n} × ${m} = <strong>${n * m}</strong></div>`;
+          }
+          box.innerHTML = lines;
+          refGrid.appendChild(box);
+        }
+      }
+
+      // Buddy selection
+      buddyRow.addEventListener("click", (e) => {
+        const btn = e.target.closest(".buddy-btn");
+        if (!btn) return;
+        playClickSfx();
+        buddyRow.querySelectorAll(".buddy-btn").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.buddyEmoji = btn.dataset.emoji;
+        state.buddyName = btn.dataset.name;
+      });
+
+      // Presets
+      document.querySelectorAll(".preset-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          playClickSfx();
+          const preset = chip.dataset.preset;
+          state.selectedTables.clear();
+          if (preset === "all") {
+            for (let i = 1; i <= 10; i++) state.selectedTables.add(i);
+          } else if (preset === "easy") {
+            for (let i = 1; i <= 5; i++) state.selectedTables.add(i);
+          } else if (preset === "hard") {
+            for (let i = 6; i <= 10; i++) state.selectedTables.add(i);
+          }
+          buildTableSelector();
+        });
+      });
+
+      // Mode selection
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playClickSfx();
+          document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.mode = btn.dataset.mode;
+        });
+      });
+
+      // Sound toggle
+      soundToggleBtn.addEventListener("click", () => {
+        state.soundOn = !state.soundOn;
+        soundToggleBtn.textContent = state.soundOn ? "🔊 Ses Açık" : "🔇 Sessiz";
+        if (state.soundOn) playClickSfx();
+      });
+
+      // Reference table modal
+      tableHelpBtn.addEventListener("click", () => {
+        playClickSfx();
+        tableModal.classList.remove("hidden");
+      });
+      closeModalBtn.addEventListener("click", () => {
+        playClickSfx();
+        tableModal.classList.add("hidden");
+      });
+      tableModal.addEventListener("click", (e) => {
+        if (e.target === tableModal) tableModal.classList.add("hidden");
+      });
+
+      // Home button
+      homeBtn.addEventListener("click", () => {
+        playClickSfx();
+        clearTimeout(state.pendingTimer);
+        state.inGame = false;
+        gameScreen.classList.add("hidden");
+        startScreen.classList.remove("hidden");
+        homeBtn.classList.add("hidden");
+      });
+
+      // Start button
+      startGameBtn.addEventListener("click", () => {
+        playCorrectSfx(false);
+        startGame();
+      });
+
+      // =====================
+      // Core Game & Spaced Repetition Logic
+      // =====================
+      function startGame() {
+        clearTimeout(state.pendingTimer);
+        state.inGame = true;
+        state.locked = false;
+        state.questionIndex = 0;
+        state.score = 0;
+        state.streak = 0;
+        state.stickers = [];
+        state.retryQueue = [];
+        state.lastKey = null;
+
+        mascotAvatar.textContent = state.buddyEmoji;
+        startScreen.classList.add("hidden");
+        gameScreen.classList.remove("hidden");
+        homeBtn.classList.remove("hidden");
+
+        updateStatsUI();
+        renderStickers();
+        nextQuestion();
+      }
+
+      function pickNextQuestion() {
+        state.questionIndex += 1;
+
+        // 1. Check if any missed question is due now (scheduled 2–3 questions after the mistake)
+        const dueIndex = state.retryQueue.findIndex(
+          (item) => item.dueAt <= state.questionIndex && item.key !== state.lastKey
+        );
+        if (dueIndex !== -1) {
+          const [retryItem] = state.retryQueue.splice(dueIndex, 1);
+          return {
+            a: retryItem.a,
+            b: retryItem.b,
+            answer: retryItem.a * retryItem.b,
+            key: retryItem.key,
+            isRetry: true
+          };
+        }
+
+        // 2. Otherwise pick a fresh multiplication question from selected tables (1..10)
+        const tablesArr = Array.from(state.selectedTables);
+        let a, b, key;
+        let attempts = 0;
+        const queuedKeys = new Set();
+        state.retryQueue.forEach((item) => {
+          queuedKeys.add(`${item.a}x${item.b}`);
+          queuedKeys.add(`${item.b}x${item.a}`);
+        });
+
+        do {
+          const base = tablesArr[Math.floor(Math.random() * tablesArr.length)];
+          const other = Math.floor(Math.random() * 10) + 1;
+          // Randomly swap order sometimes so the student practices both 3×7 and 7×3
+          if (Math.random() < 0.5) {
+            a = base;
+            b = other;
+          } else {
+            a = other;
+            b = base;
+          }
+          key = `${a}x${b}`;
+          attempts++;
+        } while ((key === state.lastKey || queuedKeys.has(key)) && attempts < 30);
+
+        return {
+          a,
+          b,
+          answer: a * b,
+          key,
+          isRetry: false
+        };
+      }
+
+      function scheduleRetry(q) {
+        // Schedule this exact question to reappear after 2 or 3 other questions!
+        // Example: missed on Q1 -> gap=2 means Q2, Q3 are other questions, Q4 is the retry (dueAt = 1 + 1 + 2 = 4)
+        // gap=3 means Q2, Q3, Q4 are other questions, Q5 is the retry (dueAt = 1 + 1 + 3 = 5)
+        const interveningQuestions = Math.random() < 0.5 ? 2 : 3;
+        const dueAt = state.questionIndex + 1 + interveningQuestions;
+
+        const existing = state.retryQueue.find((item) => item.key === q.key);
+        if (existing) {
+          existing.dueAt = dueAt;
+          existing.wrongCount += 1;
+        } else {
+          state.retryQueue.push({
+            a: q.a,
+            b: q.b,
+            key: q.key,
+            dueAt,
+            wrongCount: 1
+          });
+        }
+        // Keep queue ordered by earliest dueAt
+        state.retryQueue.sort((x, y) => x.dueAt - y.dueAt);
+        updateRetryPill();
+      }
+
+      function generateChoices(a, b) {
+        const correct = a * b;
+        const set = new Set([correct]);
+
+        // Kid-friendly plausible distractors (nearby multiples & slight offsets)
+        const candidates = [
+          a * (b + 1),
+          a * Math.max(1, b - 1),
+          (a + 1) * b,
+          Math.max(1, a - 1) * b,
+          correct + 1,
+          correct - 1,
+          correct + 2,
+          correct - 2,
+          correct + 10,
+          correct - 10,
+          a + b
+        ].filter((v) => v > 0 && v <= 100 && v !== correct);
+
+        // Shuffle candidates
+        for (let i = candidates.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+        }
+
+        for (const c of candidates) {
+          if (set.size >= 4) break;
+          set.add(c);
+        }
+
+        while (set.size < 4) {
+          const fallback = Math.max(1, correct + Math.floor(Math.random() * 15) - 7);
+          if (fallback !== correct) set.add(fallback);
+        }
+
+        const arr = Array.from(set);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function nextQuestion() {
+        clearTimeout(state.pendingTimer);
+        state.locked = false;
+        state.typedValue = "";
+        nextBtnWrap.classList.add("hidden");
+        visualHint.classList.add("hidden");
+
+        const q = pickNextQuestion();
+        state.currentQ = q;
+        state.lastKey = q.key;
+
+        // Render equation
+        numAEl.textContent = q.a;
+        numBEl.textContent = q.b;
+        answerSlot.textContent = "?";
+        answerSlot.className = "eq-qmark";
+
+        // Animate question card
+        questionBox.classList.remove("pop-in", "is-retry");
+        void questionBox.offsetWidth; // trigger reflow
+        questionBox.classList.add("pop-in");
+
+        if (q.isRetry) {
+          questionBox.classList.add("is-retry");
+          retryBadge.classList.remove("hidden");
+          setSpeech("Bu soru tekrar geldi! Bu sefer harika yapacaksın 💪✨", "retry-info");
+        } else {
+          retryBadge.classList.add("hidden");
+          setSpeech(
+            state.questionIndex === 1
+              ? `Merhaba! Ben ${state.buddyName}. Haydi ilk soruyu çözelim! 🌟`
+              : "Sence doğru cevap hangisi? 🤔✨",
+            "normal"
+          );
+        }
+
+        mascotAvatar.classList.remove("happy", "oops");
+        updateStatsUI();
+        updateRetryPill();
+
+        if (state.mode === "choice") {
+          choicesGrid.classList.remove("hidden");
+          typingArea.classList.add("hidden");
+          renderChoices(q);
+        } else {
+          choicesGrid.classList.add("hidden");
+          typingArea.classList.remove("hidden");
+          typedDisplay.textContent = "?";
+        }
+      }
+
+      function renderChoices(q) {
+        const choices = generateChoices(q.a, q.b);
+        choicesGrid.innerHTML = "";
+        choices.forEach((val, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `choice-btn c-${idx}`;
+          btn.textContent = val;
+          btn.dataset.val = val;
+          btn.addEventListener("click", () => handleAnswer(val, btn));
+          choicesGrid.appendChild(btn);
+        });
+      }
+
+      function setSpeech(text, mood = "normal") {
+        speechBubble.textContent = text;
+        speechBubble.className = "speech-bubble";
+        if (mood === "good") speechBubble.classList.add("good");
+        if (mood === "retry-info") speechBubble.classList.add("retry-info");
+      }
+
+      function animateMascot(cls) {
+        mascotAvatar.classList.remove("happy", "oops");
+        void mascotAvatar.offsetWidth;
+        mascotAvatar.classList.add(cls);
+      }
+
+      function buildHintText(a, b) {
+        const ans = a * b;
+        const small = Math.min(a, b);
+        const big = Math.max(a, b);
+        if (small <= 6) {
+          const sumExpr = Array(small).fill(big).join(" + ");
+          return `💡 İpucu: ${small} tane ${big} → ${sumExpr} = ${ans}`;
+        }
+        return `💡 Doğru cevap: ${a} × ${b} = ${ans}`;
+      }
+
+      function handleAnswer(givenVal, clickedBtn = null) {
+        if (state.locked || !state.currentQ) return;
+        state.locked = true;
+
+        const q = state.currentQ;
+        const isCorrect = Number(givenVal) === q.answer;
+
+        if (isCorrect) {
+          state.score += 1;
+          state.streak += 1;
+
+          answerSlot.textContent = q.answer;
+          answerSlot.classList.add("solved");
+
+          if (state.mode === "choice") {
+            const buttons = choicesGrid.querySelectorAll(".choice-btn");
+            buttons.forEach((b) => {
+              b.disabled = true;
+              if (b === clickedBtn) {
+                b.classList.add("correct-hit");
+              } else {
+                b.classList.add("dimmed");
+              }
+            });
+          }
+
+          // Check sticker reward every 5 correct answers
+          let unlockedSticker = null;
+          if (state.score % 5 === 0) {
+            const idx = (Math.floor(state.score / 5) - 1) % STICKER_POOL.length;
+            unlockedSticker = STICKER_POOL[idx];
+            state.stickers.push(unlockedSticker);
+            renderStickers();
+          }
+
+          const isBigMoment = Boolean(unlockedSticker) || q.isRetry || (state.streak > 0 && state.streak % 5 === 0);
+
+          playCorrectSfx(isBigMoment);
+          spawnCelebration(isBigMoment ? "big" : "normal");
+          animateMascot("happy");
+
+          if (unlockedSticker) {
+            showBanner(`🎁 YENİ ÇIKARTMA: ${unlockedSticker} 🎁`);
+            setSpeech(`HARİKA! Yeni çıkartman ${unlockedSticker} koleksiyonuna eklendi! 🥳`, "good");
+          } else if (q.isRetry) {
+            showBanner("🏆 TEKRARI YENDİN! 🏆");
+            const msg = RETRY_SUCCESS_MESSAGES[Math.floor(Math.random() * RETRY_SUCCESS_MESSAGES.length)];
+            setSpeech(msg, "good");
+          } else if (state.streak >= 3 && state.streak % 3 === 0) {
+            showBanner(`🔥 ${state.streak}’Lİ SÜPER SERİ! 🔥`);
+            setSpeech(`İnanılmaz! Arka arkaya ${state.streak} doğru cevap! 🚀✨`, "good");
+          } else {
+            const banner = BANNER_TEXTS[Math.floor(Math.random() * BANNER_TEXTS.length)];
+            showBanner(banner);
+            const msg = CHEER_MESSAGES[Math.floor(Math.random() * CHEER_MESSAGES.length)];
+            setSpeech(msg, "good");
+          }
+
+          updateStatsUI(Boolean(unlockedSticker));
+
+          state.pendingTimer = setTimeout(() => {
+            if (state.inGame) nextQuestion();
+          }, isBigMoment ? 1650 : 1200);
+        } else {
+          // Wrong answer: gentle encouragement + schedule retry 2-3 questions later!
+          state.streak = 0;
+          scheduleRetry(q);
+          updateStatsUI();
+
+          playWrongSfx();
+          animateMascot("oops");
+
+          answerSlot.textContent = q.answer;
+          answerSlot.classList.add("revealed");
+
+          if (state.mode === "choice") {
+            const buttons = choicesGrid.querySelectorAll(".choice-btn");
+            buttons.forEach((b) => {
+              b.disabled = true;
+              const val = Number(b.dataset.val);
+              if (b === clickedBtn) {
+                b.classList.add("wrong-hit");
+              } else if (val === q.answer) {
+                b.classList.add("correct-hit");
+              } else {
+                b.classList.add("dimmed");
+              }
+            });
+          }
+
+          visualHint.textContent = buildHintText(q.a, q.b);
+          visualHint.classList.remove("hidden");
+
+          setSpeech(
+            `Neredeyse! 😊 ${q.a} × ${q.b} = ${q.answer}. Hiç sorun değil, 2–3 soru sonra tekrar soracağım! 💪`,
+            "retry-info"
+          );
+
+          nextBtnWrap.classList.remove("hidden");
+          state.pendingTimer = setTimeout(() => {
+            if (state.inGame) nextQuestion();
+          }, 3200);
+        }
+      }
+
+      nextQuestionBtn.addEventListener("click", () => {
+        playClickSfx();
+        nextQuestion();
+      });
+
+      // =====================
+      // Typing Mode Controls
+      // =====================
+      function handleKeyInput(key) {
+        if (!state.inGame || state.mode !== "type" || state.locked) return;
+        if (key === "del") {
+          playClickSfx();
+          state.typedValue = state.typedValue.slice(0, -1);
+          typedDisplay.textContent = state.typedValue || "?";
+        } else if (key === "ok") {
+          if (state.typedValue.length > 0) {
+            handleAnswer(Number(state.typedValue));
+          }
+        } else if (/^[0-9]$/.test(key)) {
+          if (state.typedValue.length < 3) {
+            playClickSfx();
+            state.typedValue += key;
+            typedDisplay.textContent = state.typedValue;
+          }
+        }
+      }
+
+      numpadGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".num-btn");
+        if (!btn) return;
+        handleKeyInput(btn.dataset.key);
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (!state.inGame || !tableModal.classList.contains("hidden")) return;
+
+        // If waiting after a mistake, Enter or Space advances immediately
+        if (state.locked && !nextBtnWrap.classList.contains("hidden")) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            nextQuestion();
+          }
+          return;
+        }
+
+        if (state.mode === "type") {
+          if (e.key >= "0" && e.key <= "9") {
+            handleKeyInput(e.key);
+          } else if (e.key === "Backspace") {
+            handleKeyInput("del");
+          } else if (e.key === "Enter") {
+            handleKeyInput("ok");
+          }
+        } else if (state.mode === "choice" && !state.locked) {
+          // Optional 1-4 keyboard shortcuts for choices
+          if (e.key >= "1" && e.key <= "4") {
+            const idx = Number(e.key) - 1;
+            const btn = choicesGrid.children[idx];
+            if (btn && !btn.disabled) {
+              handleAnswer(Number(btn.dataset.val), btn);
+            }
+          }
+        }
+      });
+
+      // =====================
+      // Stats & Stickers UI
+      // =====================
+      function updateStatsUI(justUnlockedSticker = false) {
+        scoreVal.textContent = state.score;
+        streakVal.textContent = state.streak;
+        stickerCountVal.textContent = state.stickers.length;
+
+        if (state.streak >= 3) {
+          streakPill.classList.add("streak-hot");
+        } else {
+          streakPill.classList.remove("streak-hot");
+        }
+
+        const mod = state.score % 5;
+        if (justUnlockedSticker) {
+          stickerProgressFill.style.width = "100%";
+          nextStickerText.textContent = "🎉 Harika! Yeni çıkartma kazandın!";
+        } else {
+          const remaining = 5 - mod;
+          const pct = (mod / 5) * 100;
+          stickerProgressFill.style.width = `${pct}%`;
+          nextStickerText.textContent = `🎁 Yeni çıkartmaya ${remaining} doğru kaldı!`;
+        }
+      }
+
+      function updateRetryPill() {
+        if (state.retryQueue.length > 0) {
+          retryPoolPill.textContent = `🔄 Tekrar bekleyen: ${state.retryQueue.length}`;
+          retryPoolPill.classList.remove("hidden");
+        } else {
+          retryPoolPill.classList.add("hidden");
+        }
+      }
+
+      function renderStickers() {
+        if (state.stickers.length === 0) {
+          stickersList.innerHTML = `<span class="sticker-empty">Her 5 doğru cevapta sürpriz bir çıkartma kazanırsın! 🌈</span>`;
+          return;
+        }
+        stickersList.innerHTML = "";
+        state.stickers.forEach((em) => {
+          const span = document.createElement("span");
+          span.className = "sticker-item";
+          span.textContent = em;
+          stickersList.appendChild(span);
+        });
+      }
+
+      // Initialize
+      buildTableSelector();
+      buildReferenceModal();
+    })();
+  </script>
+</body>
+</html>
