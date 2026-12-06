@@ -712,14 +712,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 78px;
-      height: 76px;
-      padding: 0 14px;
+      min-width: 96px;
+      height: 78px;
+      padding: 0 16px;
       background: #ffffff;
       border: 4px solid #ffd166;
-      border-radius: 20px;
+      border-radius: 22px;
       color: #ff9f43;
       box-shadow: inset 0 4px 0 rgba(255, 209, 102, 0.25);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .eq-qmark.typing {
+      border-color: #4ea8ff;
+      background: #f0f8ff;
+      color: #2b2d42;
+      box-shadow: 0 0 0 4px rgba(78, 168, 255, 0.2);
     }
 
     .eq-qmark.solved {
@@ -733,12 +741,21 @@
       background: #ff9f43;
       border-color: #df7b1c;
       color: #ffffff;
+      animation: shakeWrong 0.42s ease;
     }
 
     @keyframes popAnswer {
       0% { transform: scale(0.75); }
       60% { transform: scale(1.16); }
       100% { transform: scale(1); }
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      45% { transform: translateX(8px); }
+      70% { transform: translateX(-5px); }
+      88% { transform: translateX(4px); }
     }
 
     .visual-hint {
@@ -753,131 +770,70 @@
       border: 2px solid #ffd59e;
     }
 
-    /* Choice Buttons */
-    .choices-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .choice-btn {
-      border: none;
-      border-radius: 24px;
-      padding: 20px 12px;
-      font-family: inherit;
-      font-size: clamp(1.8rem, 6vw, 2.4rem);
-      font-weight: 900;
-      color: #ffffff;
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
-      position: relative;
-    }
-
-    .choice-btn.c-0 { background: linear-gradient(180deg, #62b6ff, #3b96f5); box-shadow: 0 7px 0 #1d6fc4; }
-    .choice-btn.c-1 { background: linear-gradient(180deg, #b388ff, #8c5cf7); box-shadow: 0 7px 0 #6436cc; }
-    .choice-btn.c-2 { background: linear-gradient(180deg, #ff8ec7, #f55ea8); box-shadow: 0 7px 0 #c9347e; }
-    .choice-btn.c-3 { background: linear-gradient(180deg, #ffb85c, #f59425); box-shadow: 0 7px 0 #c96f0a; }
-
-    .choice-btn:hover:not(:disabled) {
-      transform: translateY(-3px);
-      filter: brightness(1.05);
-    }
-
-    .choice-btn:active:not(:disabled) {
-      transform: translateY(5px);
-      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
-    }
-
-    .choice-btn:disabled {
-      cursor: default;
-    }
-
-    .choice-btn.correct-hit {
-      background: linear-gradient(180deg, #4be3ae, #24c48e) !important;
-      box-shadow: 0 7px 0 #149166 !important;
-      transform: scale(1.04);
-      z-index: 2;
-    }
-
-    .choice-btn.wrong-hit {
-      background: linear-gradient(180deg, #ff8787, #fa5252) !important;
-      box-shadow: 0 7px 0 #c92a2a !important;
-      animation: shakeWrong 0.42s ease;
-    }
-
-    .choice-btn.dimmed {
-      opacity: 0.45;
-      transform: scale(0.96);
-    }
-
-    @keyframes shakeWrong {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      45% { transform: translateX(8px); }
-      70% { transform: translateX(-5px); }
-      88% { transform: translateX(4px); }
-    }
-
-    /* Typing Mode */
+    /* Number Keypad */
     .keypad-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-    }
-
-    .typed-display {
-      width: 100%;
-      max-width: 320px;
-      height: 64px;
-      border-radius: 20px;
-      border: 4px solid #9bd0ff;
-      background: #f8fcff;
-      font-size: 2.2rem;
-      font-weight: 900;
-      text-align: center;
-      line-height: 56px;
-      color: var(--text-main);
-      letter-spacing: 3px;
+      gap: 10px;
     }
 
     .numpad-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 11px;
       width: 100%;
-      max-width: 340px;
+      max-width: 360px;
     }
 
     .num-btn {
       border: none;
-      background: #f0f6ff;
+      background: linear-gradient(180deg, #f5faff 0%, #e6f2ff 100%);
       color: var(--text-main);
       font-family: inherit;
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       font-weight: 900;
       padding: 14px 8px;
-      border-radius: 18px;
+      border-radius: 20px;
       cursor: pointer;
-      box-shadow: 0 5px 0 #cbdef8;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      box-shadow: 0 6px 0 #bed7f5;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
+    }
+
+    .num-btn:hover {
+      filter: brightness(1.03);
     }
 
     .num-btn:active {
       transform: translateY(4px);
-      box-shadow: 0 1px 0 #cbdef8;
+      box-shadow: 0 2px 0 #bed7f5;
     }
 
     .num-btn.del-btn {
-      background: #ffe9e9;
+      background: linear-gradient(180deg, #ffecec 0%, #ffd8dd 100%);
       color: #d63956;
-      box-shadow: 0 5px 0 #f4b8c2;
+      box-shadow: 0 6px 0 #f0aab6;
+    }
+
+    .num-btn.del-btn:active {
+      box-shadow: 0 2px 0 #f0aab6;
     }
 
     .num-btn.ok-btn {
-      background: linear-gradient(180deg, #4be3ae, #24c48e);
+      background: linear-gradient(180deg, #4be3ae 0%, #24c48e 100%);
       color: #ffffff;
-      box-shadow: 0 5px 0 #149166;
+      box-shadow: 0 6px 0 #149166;
+    }
+
+    .num-btn.ok-btn:active {
+      box-shadow: 0 2px 0 #149166;
+    }
+
+    .kbd-tip {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #8c95ab;
+      text-align: center;
     }
 
     /* Continue button after mistake */
@@ -1168,14 +1124,6 @@
           <button type="button" class="opt-btn active" data-diff="normal">🌟 Normal (7–8 Yaş)</button>
           <button type="button" class="opt-btn" data-diff="hard">🦁 Zor</button>
         </div>
-
-        <div class="section-label">
-          <span>🎮 Cevaplama Şekli</span>
-        </div>
-        <div class="mode-row" id="modeRow">
-          <button type="button" class="opt-btn active" data-mode="choice">🎨 4 Seçenekli (Kolay)</button>
-          <button type="button" class="opt-btn" data-mode="type">⌨️ Sayı Yazarak (Usta)</button>
-        </div>
       </div>
     </main>
 
@@ -1185,7 +1133,6 @@
         <div id="activeOpBadge" class="active-op-badge bg-mul">✖️ Çarpma Alıştırması</div>
         <div class="game-quick-tools">
           <button type="button" id="customTablesBtn" class="mini-pill-btn hidden">🔢 Sayı Seç (1–10)</button>
-          <button type="button" id="quickModeBtn" class="mini-pill-btn">🎨 4 Seçenek</button>
         </div>
       </div>
 
@@ -1221,12 +1168,8 @@
         <div id="visualHint" class="visual-hint hidden"></div>
       </div>
 
-      <!-- 4-Choice Answer Buttons -->
-      <div id="choicesGrid" class="choices-grid"></div>
-
-      <!-- Typing Mode Numpad -->
-      <div id="typingArea" class="keypad-wrap hidden">
-        <div id="typedDisplay" class="typed-display">?</div>
+      <!-- Number Keypad -->
+      <div id="typingArea" class="keypad-wrap">
         <div class="numpad-grid" id="numpadGrid">
           <button type="button" class="num-btn" data-key="1">1</button>
           <button type="button" class="num-btn" data-key="2">2</button>
@@ -1237,10 +1180,11 @@
           <button type="button" class="num-btn" data-key="7">7</button>
           <button type="button" class="num-btn" data-key="8">8</button>
           <button type="button" class="num-btn" data-key="9">9</button>
-          <button type="button" class="num-btn del-btn" data-key="del">⌫</button>
+          <button type="button" class="num-btn del-btn" data-key="del" aria-label="Sil">⌫</button>
           <button type="button" class="num-btn" data-key="0">0</button>
-          <button type="button" class="num-btn ok-btn" data-key="ok">✔</button>
+          <button type="button" class="num-btn ok-btn" data-key="ok" aria-label="Onayla">✔</button>
         </div>
+        <div class="kbd-tip">⌨️ Klavyeden rakam yazıp Enter’a da basabilirsin!</div>
       </div>
 
       <div id="nextBtnWrap" class="next-btn-wrap hidden">
@@ -1311,7 +1255,6 @@
         difficulty: "normal", // 'easy' | 'normal' | 'hard'
         selectedTables: new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
         customTablesActive: false,
-        mode: "choice", // 'choice' | 'type'
         soundOn: true,
         inGame: false,
         locked: false,
@@ -1380,11 +1323,9 @@
 
       const buddyRow = document.getElementById("buddyRow");
       const diffRow = document.getElementById("diffRow");
-      const modeRow = document.getElementById("modeRow");
 
       const activeOpBadge = document.getElementById("activeOpBadge");
       const customTablesBtn = document.getElementById("customTablesBtn");
-      const quickModeBtn = document.getElementById("quickModeBtn");
 
       const scoreVal = document.getElementById("scoreVal");
       const streakVal = document.getElementById("streakVal");
@@ -1401,9 +1342,6 @@
       const answerSlot = document.getElementById("answerSlot");
       const visualHint = document.getElementById("visualHint");
 
-      const choicesGrid = document.getElementById("choicesGrid");
-      const typingArea = document.getElementById("typingArea");
-      const typedDisplay = document.getElementById("typedDisplay");
       const numpadGrid = document.getElementById("numpadGrid");
 
       const nextBtnWrap = document.getElementById("nextBtnWrap");
@@ -1747,43 +1685,6 @@
         syncTablesFromDifficulty();
       });
 
-      // Answer Mode selection
-      modeRow.addEventListener("click", (e) => {
-        const btn = e.target.closest(".opt-btn");
-        if (!btn) return;
-        playClickSfx();
-        modeRow.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.mode = btn.dataset.mode;
-        updateQuickModeBtn();
-      });
-
-      function updateQuickModeBtn() {
-        quickModeBtn.textContent = state.mode === "choice" ? "🎨 4 Seçenek" : "⌨️ Sayı Yazma";
-      }
-
-      // In-game quick answer mode toggle
-      quickModeBtn.addEventListener("click", () => {
-        playClickSfx();
-        state.mode = state.mode === "choice" ? "type" : "choice";
-        modeRow.querySelectorAll(".opt-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.mode === state.mode);
-        });
-        updateQuickModeBtn();
-        if (state.inGame && !state.locked && state.currentQ) {
-          state.typedValue = "";
-          if (state.mode === "choice") {
-            choicesGrid.classList.remove("hidden");
-            typingArea.classList.add("hidden");
-            renderChoices(state.currentQ);
-          } else {
-            choicesGrid.classList.add("hidden");
-            typingArea.classList.remove("hidden");
-            typedDisplay.textContent = "?";
-          }
-        }
-      });
-
       // Custom table selector modal (in-game for mul & div)
       customTablesBtn.addEventListener("click", () => {
         playClickSfx();
@@ -1932,95 +1833,6 @@
         };
       }
 
-      function generateChoices(q) {
-        const { op, a, b, answer } = q;
-        const set = new Set([answer]);
-        let candidates = [];
-
-        if (op === "mul") {
-          candidates = [
-            a * (b + 1),
-            a * Math.max(1, b - 1),
-            (a + 1) * b,
-            Math.max(1, a - 1) * b,
-            answer + 1,
-            answer - 1,
-            answer + 2,
-            answer - 2,
-            answer + 10,
-            answer - 10,
-            a + b
-          ];
-        } else if (op === "div") {
-          candidates = [
-            answer + 1,
-            answer - 1,
-            answer + 2,
-            answer - 2,
-            answer + 3,
-            answer - 3,
-            b,
-            answer + 4
-          ];
-        } else if (op === "add") {
-          candidates = [
-            answer + 1,
-            answer - 1,
-            answer + 2,
-            answer - 2,
-            answer + 10,
-            answer - 10,
-            answer + 3,
-            answer - 3,
-            answer + 9,
-            answer - 9
-          ];
-        } else {
-          // sub
-          candidates = [
-            answer + 1,
-            answer - 1,
-            answer + 2,
-            answer - 2,
-            answer + 10,
-            answer - 10,
-            answer + 3,
-            answer - 3,
-            answer + 5,
-            answer - 5
-          ];
-        }
-
-        const maxVal = op === "div" ? 20 : 120;
-        candidates = candidates.filter((v) => Number.isInteger(v) && v >= 0 && v <= maxVal && v !== answer);
-
-        // Shuffle candidates
-        for (let i = candidates.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-        }
-
-        for (const c of candidates) {
-          if (set.size >= 4) break;
-          set.add(c);
-        }
-
-        let guard = 0;
-        while (set.size < 4 && guard < 40) {
-          guard++;
-          const delta = randInt(-6, 6);
-          const fallback = Math.max(0, answer + delta);
-          if (fallback !== answer) set.add(fallback);
-        }
-
-        const arr = Array.from(set);
-        for (let i = arr.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        return arr;
-      }
-
       function buildHintText(q) {
         const { op, a, b, answer } = q;
         if (op === "mul") {
@@ -2075,7 +1887,6 @@
           customTablesBtn.classList.add("hidden");
         }
 
-        updateQuickModeBtn();
         mascotAvatar.textContent = state.buddyEmoji;
         startScreen.classList.add("hidden");
         gameScreen.classList.remove("hidden");
@@ -2192,30 +2003,6 @@
         mascotAvatar.classList.remove("happy", "oops");
         updateStatsUI();
         updateRetryPill();
-
-        if (state.mode === "choice") {
-          choicesGrid.classList.remove("hidden");
-          typingArea.classList.add("hidden");
-          renderChoices(q);
-        } else {
-          choicesGrid.classList.add("hidden");
-          typingArea.classList.remove("hidden");
-          typedDisplay.textContent = "?";
-        }
-      }
-
-      function renderChoices(q) {
-        const choices = generateChoices(q);
-        choicesGrid.innerHTML = "";
-        choices.forEach((val, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `choice-btn c-${idx}`;
-          btn.textContent = val;
-          btn.dataset.val = val;
-          btn.addEventListener("click", () => handleAnswer(val, btn));
-          choicesGrid.appendChild(btn);
-        });
       }
 
       function setSpeech(text, mood = "normal") {
@@ -2231,7 +2018,7 @@
         mascotAvatar.classList.add(cls);
       }
 
-      function handleAnswer(givenVal, clickedBtn = null) {
+      function handleAnswer(givenVal) {
         if (state.locked || !state.currentQ) return;
         state.locked = true;
 
@@ -2244,19 +2031,7 @@
           state.streak += 1;
 
           answerSlot.textContent = q.answer;
-          answerSlot.classList.add("solved");
-
-          if (state.mode === "choice") {
-            const buttons = choicesGrid.querySelectorAll(".choice-btn");
-            buttons.forEach((b) => {
-              b.disabled = true;
-              if (b === clickedBtn) {
-                b.classList.add("correct-hit");
-              } else {
-                b.classList.add("dimmed");
-              }
-            });
-          }
+          answerSlot.className = "eq-qmark solved";
 
           let unlockedSticker = null;
           if (state.score % 5 === 0) {
@@ -2303,22 +2078,7 @@
           animateMascot("oops");
 
           answerSlot.textContent = q.answer;
-          answerSlot.classList.add("revealed");
-
-          if (state.mode === "choice") {
-            const buttons = choicesGrid.querySelectorAll(".choice-btn");
-            buttons.forEach((b) => {
-              b.disabled = true;
-              const val = Number(b.dataset.val);
-              if (b === clickedBtn) {
-                b.classList.add("wrong-hit");
-              } else if (val === q.answer) {
-                b.classList.add("correct-hit");
-              } else {
-                b.classList.add("dimmed");
-              }
-            });
-          }
+          answerSlot.className = "eq-qmark revealed";
 
           visualHint.textContent = buildHintText(q);
           visualHint.classList.remove("hidden");
@@ -2341,14 +2101,24 @@
       });
 
       // =====================
-      // Typing Mode Controls
+      // Number Input Controls
       // =====================
+      function renderTypedValue() {
+        if (state.typedValue.length > 0) {
+          answerSlot.textContent = state.typedValue;
+          answerSlot.className = "eq-qmark typing";
+        } else {
+          answerSlot.textContent = "?";
+          answerSlot.className = "eq-qmark";
+        }
+      }
+
       function handleKeyInput(key) {
-        if (!state.inGame || state.mode !== "type" || state.locked) return;
+        if (!state.inGame || state.locked) return;
         if (key === "del") {
           playClickSfx();
           state.typedValue = state.typedValue.slice(0, -1);
-          typedDisplay.textContent = state.typedValue || "?";
+          renderTypedValue();
         } else if (key === "ok") {
           if (state.typedValue.length > 0) {
             handleAnswer(Number(state.typedValue));
@@ -2357,7 +2127,7 @@
           if (state.typedValue.length < 3) {
             playClickSfx();
             state.typedValue += key;
-            typedDisplay.textContent = state.typedValue;
+            renderTypedValue();
           }
         }
       }
@@ -2380,22 +2150,12 @@
           return;
         }
 
-        if (state.mode === "type") {
-          if (e.key >= "0" && e.key <= "9") {
-            handleKeyInput(e.key);
-          } else if (e.key === "Backspace") {
-            handleKeyInput("del");
-          } else if (e.key === "Enter") {
-            handleKeyInput("ok");
-          }
-        } else if (state.mode === "choice" && !state.locked) {
-          if (e.key >= "1" && e.key <= "4") {
-            const idx = Number(e.key) - 1;
-            const btn = choicesGrid.children[idx];
-            if (btn && !btn.disabled) {
-              handleAnswer(Number(btn.dataset.val), btn);
-            }
-          }
+        if (e.key >= "0" && e.key <= "9") {
+          handleKeyInput(e.key);
+        } else if (e.key === "Backspace") {
+          handleKeyInput("del");
+        } else if (e.key === "Enter") {
+          handleKeyInput("ok");
         }
       });
 
