@@ -524,9 +524,14 @@
 
     .stats-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
       margin-bottom: 14px;
+    }
+
+    .stat-pill.best-pill {
+      background: #fff9e6;
+      border-color: #ffe08a;
     }
 
     .stat-pill {
@@ -1017,10 +1022,137 @@
       box-shadow: 0 5px 0 #149166;
     }
 
+    /* Home Screen Saved Progress & History Card */
+    .history-panel {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #fffaf0 0%, #f8f5ff 100%);
+      border: 2px solid #eadfff;
+      border-radius: 24px;
+      padding: 14px 16px;
+    }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .history-head h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+    }
+
+    .reset-btn {
+      border: 2px solid #ffd5dc;
+      background: #fff5f7;
+      color: #c93b5b;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: #ffe6eb;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .summary-box {
+      background: #ffffff;
+      border: 2px solid #ede7ff;
+      border-radius: 16px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .summary-box .s-lbl {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-soft);
+    }
+
+    .summary-box .s-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .home-stickers-box {
+      background: #ffffff;
+      border: 2px solid #ede7ff;
+      border-radius: 16px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+    }
+
+    .mini-sub-title {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid #eef2fb;
+      border-radius: 14px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-wrap: wrap;
+    }
+
+    .history-op {
+      color: var(--text-main);
+    }
+
+    .history-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-soft);
+      font-size: 0.82rem;
+    }
+
+    .history-score-tag {
+      background: #e8fff5;
+      color: #167a57;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
     /* Responsive adjustments */
     @media (max-width: 560px) {
       .buddy-row {
         grid-template-columns: repeat(3, 1fr);
+      }
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
       }
       .mascot-stage {
         flex-direction: column;
@@ -1125,6 +1257,38 @@
           <button type="button" class="opt-btn" data-diff="hard">🦁 Zor</button>
         </div>
       </div>
+
+      <!-- Saved Best Score, Stickers & Past History -->
+      <div id="historyPanel" class="history-panel">
+        <div class="history-head">
+          <h2>🏆 Başarılarım & Geçmişim</h2>
+          <button type="button" id="resetProgressBtn" class="reset-btn hidden">🗑️ Sıfırla</button>
+        </div>
+        <div class="summary-stats">
+          <div class="summary-box">
+            <span class="s-lbl">🥇 En İyi Skor</span>
+            <span class="s-val" id="homeBestScore">0</span>
+          </div>
+          <div class="summary-box">
+            <span class="s-lbl">🔥 En İyi Seri</span>
+            <span class="s-val" id="homeBestStreak">0</span>
+          </div>
+          <div class="summary-box">
+            <span class="s-lbl">⭐ Toplam Doğru</span>
+            <span class="s-val" id="homeTotalCorrect">0</span>
+          </div>
+        </div>
+        <div class="home-stickers-box">
+          <div class="mini-sub-title" id="homeStickersTitle">🎁 Çıkartmalarım (0)</div>
+          <div id="homeStickersList" class="stickers-list">
+            <span class="sticker-empty">Henüz çıkartma yok — oynamaya başla ve biriktir! 🌈</span>
+          </div>
+        </div>
+        <div id="homeHistoryWrap" class="hidden">
+          <div class="mini-sub-title">🕒 Son Çalışmalarım</div>
+          <div id="homeHistoryList" class="history-list"></div>
+        </div>
+      </div>
     </main>
 
     <!-- GAME SCREEN -->
@@ -1140,6 +1304,10 @@
         <div class="stat-pill">
           <span class="stat-label">⭐ Doğru</span>
           <span class="stat-value" id="scoreVal">0</span>
+        </div>
+        <div class="stat-pill best-pill">
+          <span class="stat-label">🥇 En İyi</span>
+          <span class="stat-value" id="bestScoreVal">0</span>
         </div>
         <div class="stat-pill" id="streakPill">
           <span class="stat-label">🔥 Seri</span>
@@ -1240,12 +1408,14 @@
       // =====================
       // Game State & Config
       // =====================
+      const STORAGE_KEY = "neseli_matematik_v1";
+
       const OP_META = {
-        add: { label: "➕ Toplama Alıştırması", symbol: "+", badgeCls: "bg-add", symCls: "sym-add", intro: "Haydi sayıları toplayalım! ➕🌟" },
-        sub: { label: "➖ Çıkarma Alıştırması", symbol: "−", badgeCls: "bg-sub", symCls: "sym-sub", intro: "Haydi aradaki farkı bulalım! ➖✨" },
-        mul: { label: "✖️ Çarpma Alıştırması", symbol: "×", badgeCls: "bg-mul", symCls: "sym-mul", intro: "1–10 çarpım tablosu zamanı! ✖️🚀" },
-        div: { label: "➗ Bölme Alıştırması", symbol: "÷", badgeCls: "bg-div", symCls: "sym-div", intro: "Haydi eşit şekilde paylaştıralım! ➗🎈" },
-        mix: { label: "🎲 Karışık 4 İşlem", symbol: "?", badgeCls: "bg-mix", symCls: "sym-mul", intro: "Toplama, çıkarma, çarpma, bölme bir arada! 🎲🥳" }
+        add: { label: "➕ Toplama Alıştırması", short: "➕ Toplama", symbol: "+", badgeCls: "bg-add", symCls: "sym-add", intro: "Haydi sayıları toplayalım! ➕🌟" },
+        sub: { label: "➖ Çıkarma Alıştırması", short: "➖ Çıkarma", symbol: "−", badgeCls: "bg-sub", symCls: "sym-sub", intro: "Haydi aradaki farkı bulalım! ➖✨" },
+        mul: { label: "✖️ Çarpma Alıştırması", short: "✖️ Çarpma", symbol: "×", badgeCls: "bg-mul", symCls: "sym-mul", intro: "1–10 çarpım tablosu zamanı! ✖️🚀" },
+        div: { label: "➗ Bölme Alıştırması", short: "➗ Bölme", symbol: "÷", badgeCls: "bg-div", symCls: "sym-div", intro: "Haydi eşit şekilde paylaştıralım! ➗🎈" },
+        mix: { label: "🎲 Karışık 4 İşlem", short: "🎲 Karışık", symbol: "?", badgeCls: "bg-mix", symCls: "sym-mul", intro: "Toplama, çıkarma, çarpma, bölme bir arada! 🎲🥳" }
       };
 
       const state = {
@@ -1261,7 +1431,14 @@
         questionIndex: 0,
         score: 0,
         streak: 0,
+        sessionMaxStreak: 0,
+        sessionId: null,
+        sessionBeatRecord: false,
+        bestScore: 0,
+        bestStreak: 0,
+        totalCorrect: 0,
         stickers: [],
+        history: [], // [{ id, op, score, maxStreak, ts }]
         typedValue: "",
         currentQ: null, // { op, a, b, answer, key, isRetry }
         lastKey: null,
@@ -1328,9 +1505,19 @@
       const customTablesBtn = document.getElementById("customTablesBtn");
 
       const scoreVal = document.getElementById("scoreVal");
+      const bestScoreVal = document.getElementById("bestScoreVal");
       const streakVal = document.getElementById("streakVal");
       const streakPill = document.getElementById("streakPill");
       const stickerCountVal = document.getElementById("stickerCountVal");
+
+      const homeBestScore = document.getElementById("homeBestScore");
+      const homeBestStreak = document.getElementById("homeBestStreak");
+      const homeTotalCorrect = document.getElementById("homeTotalCorrect");
+      const homeStickersTitle = document.getElementById("homeStickersTitle");
+      const homeStickersList = document.getElementById("homeStickersList");
+      const homeHistoryWrap = document.getElementById("homeHistoryWrap");
+      const homeHistoryList = document.getElementById("homeHistoryList");
+      const resetProgressBtn = document.getElementById("resetProgressBtn");
 
       const mascotAvatar = document.getElementById("mascotAvatar");
       const speechBubble = document.getElementById("speechBubble");
@@ -1663,6 +1850,176 @@
         });
       });
 
+      // =====================
+      // Browser LocalStorage Persistence
+      // =====================
+      function loadProgress() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (!data || typeof data !== "object") return;
+
+          if (Number.isFinite(data.bestScore) && data.bestScore >= 0) state.bestScore = data.bestScore;
+          if (Number.isFinite(data.bestStreak) && data.bestStreak >= 0) state.bestStreak = data.bestStreak;
+          if (Number.isFinite(data.totalCorrect) && data.totalCorrect >= 0) state.totalCorrect = data.totalCorrect;
+          if (Array.isArray(data.stickers)) {
+            state.stickers = data.stickers.filter((s) => typeof s === "string").slice(0, 200);
+          }
+          if (Array.isArray(data.history)) {
+            state.history = data.history
+              .filter((h) => h && typeof h === "object" && OP_META[h.op] && Number.isFinite(h.score))
+              .slice(0, 8);
+          }
+          if (typeof data.buddyEmoji === "string" && typeof data.buddyName === "string") {
+            state.buddyEmoji = data.buddyEmoji;
+            state.buddyName = data.buddyName;
+          }
+          if (["easy", "normal", "hard"].includes(data.difficulty)) {
+            state.difficulty = data.difficulty;
+          }
+          if (typeof data.soundOn === "boolean") {
+            state.soundOn = data.soundOn;
+          }
+        } catch (err) {
+          // Ignore storage errors (e.g. restricted private mode)
+        }
+      }
+
+      function saveProgress() {
+        try {
+          const payload = {
+            bestScore: state.bestScore,
+            bestStreak: state.bestStreak,
+            totalCorrect: state.totalCorrect,
+            stickers: state.stickers,
+            history: state.history.slice(0, 8),
+            buddyEmoji: state.buddyEmoji,
+            buddyName: state.buddyName,
+            difficulty: state.difficulty,
+            soundOn: state.soundOn
+          };
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      function recordCurrentSession() {
+        if (!state.sessionId || state.score <= 0) return;
+        const entry = {
+          id: state.sessionId,
+          op: state.operation,
+          score: state.score,
+          maxStreak: state.sessionMaxStreak,
+          ts: Date.now()
+        };
+        const existingIdx = state.history.findIndex((h) => h.id === state.sessionId);
+        if (existingIdx !== -1) {
+          state.history.splice(existingIdx, 1);
+        }
+        state.history.unshift(entry);
+        if (state.history.length > 8) {
+          state.history.length = 8;
+        }
+      }
+
+      function formatSessionDate(ts) {
+        if (!Number.isFinite(ts)) return "";
+        const d = new Date(ts);
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        const timeStr = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+        const sameDay = (a, b) =>
+          a.getFullYear() === b.getFullYear() &&
+          a.getMonth() === b.getMonth() &&
+          a.getDate() === b.getDate();
+
+        if (sameDay(d, now)) return `Bugün ${timeStr}`;
+        const yesterday = new Date(now);
+        yesterday.setDate(now.getDate() - 1);
+        if (sameDay(d, yesterday)) return `Dün ${timeStr}`;
+
+        const months = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+        return `${d.getDate()} ${months[d.getMonth()]} ${timeStr}`;
+      }
+
+      function applySavedPreferencesToUI() {
+        buddyRow.querySelectorAll(".buddy-btn").forEach((b) => {
+          b.classList.toggle("selected", b.dataset.emoji === state.buddyEmoji);
+        });
+        diffRow.querySelectorAll(".opt-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.diff === state.difficulty);
+        });
+        soundToggleBtn.textContent = state.soundOn ? "🔊 Ses Açık" : "🔇 Sessiz";
+        syncTablesFromDifficulty();
+      }
+
+      function renderHomeHistory() {
+        homeBestScore.textContent = state.bestScore;
+        homeBestStreak.textContent = state.bestStreak;
+        homeTotalCorrect.textContent = state.totalCorrect;
+        homeStickersTitle.textContent = `🎁 Çıkartmalarım (${state.stickers.length})`;
+
+        const hasAnyData =
+          state.bestScore > 0 ||
+          state.totalCorrect > 0 ||
+          state.stickers.length > 0 ||
+          state.history.length > 0;
+        resetProgressBtn.classList.toggle("hidden", !hasAnyData);
+
+        if (state.stickers.length === 0) {
+          homeStickersList.innerHTML = `<span class="sticker-empty">Henüz çıkartma yok — her 5 doğruda bir çıkartma kazanıp burada biriktirirsin! 🌈</span>`;
+        } else {
+          homeStickersList.innerHTML = "";
+          state.stickers.forEach((em) => {
+            const span = document.createElement("span");
+            span.className = "sticker-item";
+            span.textContent = em;
+            homeStickersList.appendChild(span);
+          });
+        }
+
+        if (state.history.length === 0) {
+          homeHistoryWrap.classList.add("hidden");
+        } else {
+          homeHistoryWrap.classList.remove("hidden");
+          homeHistoryList.innerHTML = "";
+          state.history.forEach((item) => {
+            const meta = OP_META[item.op] || OP_META.mul;
+            const row = document.createElement("div");
+            row.className = "history-row";
+
+            const left = document.createElement("span");
+            left.className = "history-op";
+            left.textContent = meta.short;
+
+            const right = document.createElement("div");
+            right.className = "history-meta";
+
+            const scoreTag = document.createElement("span");
+            scoreTag.className = "history-score-tag";
+            scoreTag.textContent = `⭐ ${item.score} doğru`;
+            right.appendChild(scoreTag);
+
+            if (item.maxStreak >= 2) {
+              const streakTag = document.createElement("span");
+              streakTag.textContent = `🔥 ${item.maxStreak} seri`;
+              right.appendChild(streakTag);
+            }
+
+            const dateTag = document.createElement("span");
+            dateTag.textContent = formatSessionDate(item.ts);
+            right.appendChild(dateTag);
+
+            row.appendChild(left);
+            row.appendChild(right);
+            homeHistoryList.appendChild(row);
+          });
+        }
+      }
+
       // Buddy selection
       buddyRow.addEventListener("click", (e) => {
         const btn = e.target.closest(".buddy-btn");
@@ -1672,6 +2029,7 @@
         btn.classList.add("selected");
         state.buddyEmoji = btn.dataset.emoji;
         state.buddyName = btn.dataset.name;
+        saveProgress();
       });
 
       // Difficulty selection
@@ -1683,6 +2041,21 @@
         btn.classList.add("active");
         state.difficulty = btn.dataset.diff;
         syncTablesFromDifficulty();
+        saveProgress();
+      });
+
+      // Reset saved progress (with confirmation)
+      resetProgressBtn.addEventListener("click", () => {
+        if (!window.confirm("Kaydedilmiş en iyi skor, çıkartmalar ve geçmiş sıfırlansın mı?")) return;
+        playClickSfx();
+        state.bestScore = 0;
+        state.bestStreak = 0;
+        state.totalCorrect = 0;
+        state.stickers = [];
+        state.history = [];
+        saveProgress();
+        renderHomeHistory();
+        renderStickers();
       });
 
       // Custom table selector modal (in-game for mul & div)
@@ -1731,6 +2104,7 @@
       soundToggleBtn.addEventListener("click", () => {
         state.soundOn = !state.soundOn;
         soundToggleBtn.textContent = state.soundOn ? "🔊 Ses Açık" : "🔇 Sessiz";
+        saveProgress();
         if (state.soundOn) playClickSfx();
       });
 
@@ -1752,6 +2126,8 @@
         playClickSfx();
         clearTimeout(state.pendingTimer);
         state.inGame = false;
+        saveProgress();
+        renderHomeHistory();
         gameScreen.classList.add("hidden");
         startScreen.classList.remove("hidden");
         homeBtn.classList.add("hidden");
@@ -1873,7 +2249,9 @@
         state.questionIndex = 0;
         state.score = 0;
         state.streak = 0;
-        state.stickers = [];
+        state.sessionMaxStreak = 0;
+        state.sessionId = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        state.sessionBeatRecord = false;
         state.retryQueue = [];
         state.lastKey = null;
 
@@ -2027,21 +2405,43 @@
         const isCorrect = Number(givenVal) === q.answer;
 
         if (isCorrect) {
+          const hadPreviousBest = state.bestScore > 0;
           state.score += 1;
           state.streak += 1;
+          state.totalCorrect += 1;
+          if (state.streak > state.sessionMaxStreak) state.sessionMaxStreak = state.streak;
+
+          let justBeatRecord = false;
+          if (state.score > state.bestScore) {
+            state.bestScore = state.score;
+            if (hadPreviousBest && !state.sessionBeatRecord) {
+              justBeatRecord = true;
+              state.sessionBeatRecord = true;
+            }
+          }
+          if (state.streak > state.bestStreak) {
+            state.bestStreak = state.streak;
+          }
 
           answerSlot.textContent = q.answer;
           answerSlot.className = "eq-qmark solved";
 
           let unlockedSticker = null;
-          if (state.score % 5 === 0) {
-            const idx = (Math.floor(state.score / 5) - 1) % STICKER_POOL.length;
+          if (state.totalCorrect % 5 === 0) {
+            const idx = (Math.floor(state.totalCorrect / 5) - 1) % STICKER_POOL.length;
             unlockedSticker = STICKER_POOL[idx];
             state.stickers.push(unlockedSticker);
             renderStickers();
           }
 
-          const isBigMoment = Boolean(unlockedSticker) || q.isRetry || (state.streak > 0 && state.streak % 5 === 0);
+          recordCurrentSession();
+          saveProgress();
+
+          const isBigMoment =
+            Boolean(unlockedSticker) ||
+            justBeatRecord ||
+            q.isRetry ||
+            (state.streak > 0 && state.streak % 5 === 0);
 
           playCorrectSfx(isBigMoment);
           spawnCelebration(isBigMoment ? "big" : "normal");
@@ -2050,6 +2450,9 @@
           if (unlockedSticker) {
             showBanner(`🎁 YENİ ÇIKARTMA: ${unlockedSticker} 🎁`);
             setSpeech(`HARİKA! Yeni çıkartman ${unlockedSticker} koleksiyonuna eklendi! 🥳`, "good");
+          } else if (justBeatRecord) {
+            showBanner(`🥇 YENİ REKOR: ${state.bestScore}! 🥇`);
+            setSpeech(`VAY CANINA! Kendi rekorunu kırdın: ${state.bestScore} doğru! 🏆✨`, "good");
           } else if (q.isRetry) {
             showBanner("🏆 TEKRARI YENDİN! 🏆");
             const msg = RETRY_SUCCESS_MESSAGES[Math.floor(Math.random() * RETRY_SUCCESS_MESSAGES.length)];
@@ -2164,6 +2567,7 @@
       // =====================
       function updateStatsUI(justUnlockedSticker = false) {
         scoreVal.textContent = state.score;
+        bestScoreVal.textContent = state.bestScore;
         streakVal.textContent = state.streak;
         stickerCountVal.textContent = state.stickers.length;
 
@@ -2173,7 +2577,7 @@
           streakPill.classList.remove("streak-hot");
         }
 
-        const mod = state.score % 5;
+        const mod = state.totalCorrect % 5;
         if (justUnlockedSticker) {
           stickerProgressFill.style.width = "100%";
           nextStickerText.textContent = "🎉 Harika! Yeni çıkartma kazandın!";
@@ -2209,6 +2613,10 @@
       }
 
       // Initialize
+      loadProgress();
+      applySavedPreferencesToUI();
+      renderHomeHistory();
+      renderStickers();
       buildReferenceModal();
       buildTableSelector();
     })();
